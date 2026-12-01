@@ -852,6 +852,36 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
     expect(runtimeKind(f.specs[1])).toBe("local");
   });
 
+  // Intent (issue #254): a saved proxy reaches the first mate's own client, which reads its environment when it opens.
+  it("an idle seat reopens on a refreshed environment at once, on the account it had", async () => {
+    const t = await codexPair();
+
+    await t.agent.refreshEnvironment();
+
+    expect(t.specs).toHaveLength(2);
+    expect((t.sessions[0] as FakeSession).dispose).toHaveBeenCalledTimes(1);
+    expect(t.agent.boundAccount()).toBe("acct_a");
+  });
+
+  it("a busy seat reopens on a refreshed environment at its next idle boundary, never mid-turn", async () => {
+    const t = await codexPair();
+    const seat = t.sessions[0] as FakeSession;
+    await t.agent.converse("second");
+    await tick();
+
+    await t.agent.refreshEnvironment();
+    expect(t.specs).toHaveLength(1);
+    expect(seat.dispose).not.toHaveBeenCalled();
+
+    seat.emitTurnEnd("Done.");
+    seat.resolveNextPrompt();
+    await tick();
+    await t.agent.converse("third");
+    await tick();
+    expect(t.specs).toHaveLength(2);
+    expect(t.agent.boundAccount()).toBe("acct_a");
+  });
+
   it("a Settings account pick waits for a seat to apply it: before any session, nothing opens", async () => {
     const t = await codexPair({ fresh: true });
     t.settings.setFirstmateAccount("acct_b");

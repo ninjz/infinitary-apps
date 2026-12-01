@@ -27,8 +27,8 @@ export function NetworkSection() {
   const [saved, setSaved] = useState<{ address: string; skip: string } | null>(null);
   const [status, setStatus] = useState<{ text: string; bad: boolean } | null>(null);
   const [busy, setBusy] = useState<"save" | "check" | null>(null);
-  const arrival = useShellStore((s) =>
-    s.settingsItem?.section === "general" ? networkArrival(s.settingsItem.item) : null,
+  const arrivalItem = useShellStore((s) =>
+    s.settingsItem?.section === "general" ? s.settingsItem.item : undefined,
   );
   const clearSettingsItem = useShellStore((s) => s.clearSettingsItem);
 
@@ -47,12 +47,14 @@ export function NetworkSection() {
   }, []);
 
   useEffect(() => {
-    if (!arrival) return;
+    // The saved setting loads first so the card's fields are not overwritten by it.
+    const arrival = networkArrival(arrivalItem);
+    if (!arrival || saved === null) return;
     setAddress(arrival.address);
     setSkip(arrival.skip);
     setStatus(null);
     clearSettingsItem();
-  }, [arrival, clearSettingsItem]);
+  }, [arrivalItem, saved, clearSettingsItem]);
 
   const changed = saved === null || saved.address !== address.trim() || saved.skip !== skip.trim();
 

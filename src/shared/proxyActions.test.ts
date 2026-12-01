@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ACTIONS } from "./actions";
 
-// Intent (INA-4): the first mate only offers the app's own card for a proxy; the captain's Save in Settings keeps it.
+// Intent (issue #254): the first mate only offers the app's own card for a proxy; the captain's Save in Settings keeps it.
 describe("the proxy-set line", () => {
   const line = ACTIONS["proxy-set"];
 

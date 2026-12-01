@@ -8,7 +8,7 @@ import {
 import { afterEach, describe, expect, it } from "vitest";
 import { checkProxy } from "./proxyCheck";
 
-// Intent (INA-4, "Check"): one connection through the proxy says refused, no answer, or not HTTP (with the
+// Intent (issue #254, "Check"): one connection through the proxy says refused, no answer, or not HTTP (with the
 // other scheme suggested); no proxy says it connects directly. A reply of reached needs the real provider.
 const closers: (() => Promise<void>)[] = [];
 afterEach(async () => {

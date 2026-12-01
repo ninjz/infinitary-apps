@@ -1,7 +1,7 @@
 # The proxy setting
 
 Settings → General → Network holds one HTTP or HTTPS proxy address and a list of names that skip it, kept for this computer in the settings store (`src/shared/proxy.ts`).
-Empty means every request connects directly, as it always has; the app never follows the Mac's own proxy settings.
+Empty means every request connects directly, as it always has; with no address the app's windows keep the system's own proxy mode and programs it starts keep the variables they inherit.
 
 ## What the setting takes
 
@@ -30,7 +30,7 @@ It reports reached, refused, no answer, or not HTTP (with the other scheme sugge
 
 ## The first mate's entry
 
-The `proxy-set` action (`src/shared/actions.ts`) offers the app's own card; only the captain's click saves.
+The `proxy-set` action (`src/shared/proxyActions.ts`) offers the app's own card; only the captain's click saves.
 
 ## Not covered
 

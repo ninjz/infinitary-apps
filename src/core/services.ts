@@ -345,13 +345,13 @@ export async function createServices(
     },
   });
   // The captain's proxy (docs/proxy.md) takes hold before anything below
-  // makes a request, and a save restarts the first mate's idle client so its
-  // next turn runs with the new environment.
+  // makes a request, and a save reopens the first mate's client (at once when
+  // idle, else at its next idle boundary) so its next turn runs with the new
+  // environment.
   const proxy = new ProxyService(settings, {
     applyHost: host.applyNetworkProxy,
     changed: () => {
-      const account = firstmateForSeat?.boundAccount();
-      if (account) void firstmateForSeat?.rebind(account);
+      void firstmateForSeat?.refreshEnvironment();
     },
   });
   proxy.start();

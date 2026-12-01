@@ -225,7 +225,10 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
     })(),
     applyNetworkProxy: async (setting) => {
       await app.whenReady();
-      await session.defaultSession.setProxy(sessionProxyConfig(setting));
+      const config = sessionProxyConfig(setting);
+      await session.defaultSession.setProxy(config);
+      // electron-updater downloads through its own partition, which the default session's proxy never reaches.
+      await session.fromPartition("electron-updater", { cache: false }).setProxy(config);
     },
     ...(options.openOwnWindow ? { openOwnWindow: options.openOwnWindow } : {}),
     ...(options.resetForController ? { resetForController: options.resetForController } : {}),

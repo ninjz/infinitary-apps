@@ -10,7 +10,7 @@ vi.mock("./utilityQos", async (importOriginal) =>
   (await import("../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-// Intent (INA-4): the Network row's three channels through the real core: a saved proxy is kept, reaches
+// Intent (issue #254): the Network row's three channels through the real core: a saved proxy is kept, reaches
 // the programs the app starts and the host's session, and an address the setting does not take is refused.
 describe("the proxy setting through the real core", () => {
   let dir: string;

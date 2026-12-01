@@ -45,6 +45,10 @@ for (const file of PROBE_FILES) {
 
 // Module mocks, process-state writers and cold-cache fixture guards retain isolation.
 const isolatedUnit = [
+  // Each replaces undici's global dispatcher or the process environment the proxy setting writes.
+  "src/core/network/proxyService.integration.test.ts",
+  "src/core/forge/providers/github/githubForge.proxy.test.ts",
+  "src/core/hostEnv.proxy.test.ts",
   "src/core/selfSource/resolveAsync.test.ts",
   // Stands in for a failing disk by mocking node:fs and ./identity, which a
   // shared worker may already hold through another file's import.

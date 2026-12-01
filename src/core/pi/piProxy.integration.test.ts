@@ -7,7 +7,7 @@ import { customChatText, sendCustomStream } from "../../../tests/helpers/customA
 import { startRecordingProxy } from "../../../tests/helpers/recordingProxy";
 import { ProxyService } from "../network/proxyService";
 
-// Intent (INA-4, "In-process"): a Pi session's provider request is a fetch of this process, so the saved
+// Intent (issue #254, "In-process"): a Pi session's provider request is a fetch of this process, so the saved
 // proxy carries it, and a provider on this computer never reaches the proxy.
 describe("a Pi provider request and the proxy setting", () => {
   let provider: Server;

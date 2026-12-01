@@ -944,6 +944,11 @@ export class FirstmateAgent {
     return this.seat.rebind(accountId, note);
   }
 
+  /** Reopens the session so its children read the environment as it is now (`FirstmateSeat.refreshEnvironment`). */
+  refreshEnvironment(): Promise<void> {
+    return this.seat.refreshEnvironment();
+  }
+
   /** The account the current attachment is bound to (settings surface). */
   boundAccount(): string | undefined {
     return this.seat.boundAccountId;

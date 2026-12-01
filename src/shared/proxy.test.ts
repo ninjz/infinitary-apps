@@ -9,7 +9,7 @@ import {
   skipsProxy,
 } from "./proxy";
 
-// Intent: the captain's INA-4 answer "http-only": an http(s) address only, a bare host:port read as http.
+// Intent: the plan's "http-only": an http(s) address only, a bare host:port read as http.
 describe("parseProxyAddress", () => {
   it("keeps an http or https origin and reads a bare host:port as http", () => {
     expect(parseProxyAddress("http://127.0.0.1:7890")).toEqual({
@@ -74,7 +74,7 @@ describe("parseProxySetting", () => {
   });
 });
 
-// Intent (INA-4, "Bypass, always direct"): loopback, private, link-local, CGNAT and .local never use the proxy.
+// Intent (issue #254, "Bypass, always direct"): loopback, private, link-local, CGNAT and .local never use the proxy.
 describe("the bypass decision", () => {
   it.each([
     "localhost",

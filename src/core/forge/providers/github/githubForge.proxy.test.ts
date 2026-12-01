@@ -5,7 +5,7 @@ import { startRecordingProxy } from "../../../../../tests/helpers/recordingProxy
 import { ProxyService } from "../../../network/proxyService";
 import { GitHubForge } from "./githubForge";
 
-// Intent (INA-4, "In-process"): a forge API read has no fetcher of its own, so the proxy setting carries it.
+// Intent (issue #254, "In-process"): a forge API read has no fetcher of its own, so the proxy setting carries it.
 describe("a GitHub API read and the proxy setting", () => {
   let upstream: Server;
   let port: number;

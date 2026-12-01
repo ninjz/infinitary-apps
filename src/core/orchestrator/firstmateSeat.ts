@@ -129,6 +129,8 @@ export class FirstmateSeat {
   private seatChanged = false;
   /** A Settings model change waiting for the current turn's idle boundary. */
   private modelChanged = false;
+  /** The environment the session was opened with is out of date (a saved proxy); the next idle boundary reopens it. */
+  private environmentChanged = false;
 
   /**
    * The pause the seat is in (W1 S9, docs/architecture.md §16 "A paused
@@ -523,6 +525,23 @@ export class FirstmateSeat {
   }
 
   /**
+   * Reopen the session over the same binding so a child it starts reads the
+   * environment as it is now (a saved proxy). Idle: now. Mid-turn: at the
+   * next idle boundary (`admitTurn`). It never writes the account setting,
+   * so a pinned account still waiting for eligibility stays pinned.
+   */
+  async refreshEnvironment(): Promise<void> {
+    if (!this.session) return;
+    if (this.host.running() || this.session.isStreaming()) {
+      this.environmentChanged = true;
+      return;
+    }
+    this.environmentChanged = false;
+    this.detach();
+    await this.ensureSession();
+  }
+
+  /**
    * Apply an explicit flagship pin change now if the session is idle; a
    * busy session picks it up at the next idle boundary (the pre-turn
    * admission check), never mid-turn.
@@ -607,6 +626,13 @@ export class FirstmateSeat {
     // idle boundary is where the rolling session moves onto it, or off it.
     while (this.seatChanged) {
       this.seatChanged = false;
+      this.detach();
+      const reopened = await this.ensureSession();
+      if (!reopened) return undefined;
+      session = reopened;
+    }
+    if (this.environmentChanged) {
+      this.environmentChanged = false;
       this.detach();
       const reopened = await this.ensureSession();
       if (!reopened) return undefined;

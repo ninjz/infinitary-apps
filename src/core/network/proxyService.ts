@@ -26,7 +26,7 @@ export type ProxyStore = {
 };
 
 export type ProxyServiceDeps = {
-  /** The host's own network session (updates download through it); absent where the host has none. */
+  /** The host's own network sessions (the window's and the updater's); absent where the host has none. */
   applyHost?: (setting: ProxySetting) => void | Promise<void>;
   /** Told after a save, so the first mate's idle client starts again with the new environment. */
   changed?: (setting: ProxySetting) => void;

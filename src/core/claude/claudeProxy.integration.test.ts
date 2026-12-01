@@ -13,7 +13,7 @@ import { resolveClaudeExecutable } from "./claudeCli";
 import { MessageQueue, userMessage } from "./claudeQueryCore";
 import { claudeSessionOptions } from "./claudeSessionOptions";
 
-// Intent (INA-4, "Children"): the boxed Claude client reads the proxy variables hostEnv hands it, so its
+// Intent (issue #254, "Children"): the boxed Claude client reads the proxy variables hostEnv hands it, so its
 // provider request goes through the captain's proxy; with none set it connects directly. Dummy
 // credentials and a local API stand in for Anthropic, as in claudeEntrypoint.integration.test.ts.
 vi.setConfig({ testTimeout: 20_000 });

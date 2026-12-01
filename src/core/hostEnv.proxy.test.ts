@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { hostEnv } from "./hostEnv";
 import { setActiveProxy } from "./network/proxyState";
 
-// Intent (INA-4, "Children"): hostEnv adds the proxy variables only while a proxy is set; empty leaves inherited ones alone.
+// Intent (issue #254, "Children"): hostEnv adds the proxy variables only while a proxy is set; empty leaves inherited ones alone.
 const KEYS = ["HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY", "https_proxy", "http_proxy", "no_proxy"];
 
 describe("hostEnv and the proxy setting", () => {

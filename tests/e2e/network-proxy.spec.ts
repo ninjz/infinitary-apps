@@ -66,6 +66,7 @@ test("the Network row checks and saves a proxy from the keyboard", async () => {
       await pressKey(save, "Enter");
       await expect(status).toContainText(m.networkProxySaved());
       await expect.poll(saved).toEqual({ address, skip: ["github.com", ".corp.example"] });
+      await section.evaluate((el) => el.scrollIntoView({ block: "center" }));
       await heroShot(app, page, { region: section, name: "network-proxy" });
       await addressField.fill("");
       await pressKey(save, "Enter");

@@ -6,7 +6,7 @@ import { startRecordingProxy } from "../../../tests/helpers/recordingProxy";
 import { ProxyService } from "./proxyService";
 import { activeProxy } from "./proxyState";
 
-// Intent (INA-4, "In-process" and "Bypass"): once saved, every fetch of this process goes through the
+// Intent (issue #254, "In-process" and "Bypass"): once saved, every fetch of this process goes through the
 // proxy, except loopback, private hosts and the person's list; an empty setting reaches nothing through it.
 
 describe("the proxy setting carries this process's fetch", () => {
