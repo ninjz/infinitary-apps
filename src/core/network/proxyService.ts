@@ -33,7 +33,6 @@ export type ProxyServiceDeps = {
 };
 
 export class ProxyService {
-  private direct: undici.Dispatcher | undefined;
   private installed: ProxyRouter | undefined;
   private original: undici.Dispatcher | undefined;
   private installedGlobals = false;
@@ -80,8 +79,7 @@ export class ProxyService {
       this.installed = undefined;
     } else {
       this.original ??= undici.getGlobalDispatcher();
-      this.direct ??= new undici.Agent();
-      this.installed = new ProxyRouter(setting.address, setting.skip, this.direct);
+      this.installed = new ProxyRouter(setting.address, setting.skip, this.original);
       undici.setGlobalDispatcher(this.installed);
       // Node's own fetch is a different copy of undici than the dispatcher
       // above; Pi keeps the two on one copy the same way (`configureHttpDispatcher`).
