@@ -49,6 +49,7 @@ import {
   personalPanelsSchema,
   themeSchema,
 } from "@shared/preferences";
+import { NO_PROXY_SETTING, type ProxySetting, proxySettingSchema } from "@shared/proxy";
 import {
   type PiModelRefView,
   piModelRefViewSchema,
@@ -615,6 +616,16 @@ export class SettingsStore {
 
   setDictation(setting: DictationSettings): void {
     this.set("dictation", setting);
+  }
+
+  /** This computer's proxy (docs/proxy.md); none until the captain sets one. */
+  getProxy(): ProxySetting {
+    const parsed = proxySettingSchema.safeParse(this.get("proxy"));
+    return parsed.success ? parsed.data : NO_PROXY_SETTING;
+  }
+
+  setProxy(setting: ProxySetting): void {
+    this.set("proxy", proxySettingSchema.parse(setting));
   }
 
   getRunbookStates(): Record<string, boolean> {

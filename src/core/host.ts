@@ -628,6 +628,12 @@ export type HostCapabilities = {
    * Resolves once the reset is set to start. Absent where no program can.
    */
   resetForController?: () => Promise<void>;
+  /**
+   * Points the host's own network session at the captain's proxy, or back to
+   * the system's when none is set (docs/proxy.md), so downloads the host
+   * makes itself, such as an update, follow it. Absent where the host has none.
+   */
+  applyNetworkProxy?: (setting: import("@shared/proxy").ProxySetting) => void | Promise<void>;
   /** Signed Mac update effects; absent outside an installed release. */
   macUpdates?: MacUpdateDriver;
   readonly notifications: HostNotifications;

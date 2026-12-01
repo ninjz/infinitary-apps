@@ -1905,6 +1905,39 @@ public enum PhoneMessages {
     public static func `mergedWithBatchWhereItLives`(`change`: String) -> String { PhoneWords.format("mergedWithBatchWhereItLives", [`change`]) }
     public static func `mergesNext`() -> String { PhoneWords.format("mergesNext", []) }
     public static func `mergesOnItsOwn`() -> String { PhoneWords.format("mergesOnItsOwn", []) }
+    public static func `networkCheckDirect`() -> String { PhoneWords.format("networkCheckDirect", []) }
+    public static func `networkCheckNoAnswer`(`host`: String) -> String { PhoneWords.format("networkCheckNoAnswer", [`host`]) }
+    public static func `networkCheckNoAnswerTarget`(`target`: String) -> String { PhoneWords.format("networkCheckNoAnswerTarget", [`target`]) }
+    public static func `networkCheckNotHttpPlain`(`suggest`: String) -> String { PhoneWords.format("networkCheckNotHttpPlain", [`suggest`]) }
+    public static func `networkCheckNotHttpTls`(`suggest`: String) -> String { PhoneWords.format("networkCheckNotHttpTls", [`suggest`]) }
+    public static func `networkCheckReached`(`target`: String) -> String { PhoneWords.format("networkCheckReached", [`target`]) }
+    public static func `networkCheckRefused`(`status`: String, `target`: String) -> String { PhoneWords.format("networkCheckRefused", [`status`, `target`]) }
+    public static func `networkErrAddress`(`text`: String) -> String { PhoneWords.format("networkErrAddress", [`text`]) }
+    public static func `networkErrCredentials`() -> String { PhoneWords.format("networkErrCredentials", []) }
+    public static func `networkErrName`(`name`: String) -> String { PhoneWords.format("networkErrName", [`name`]) }
+    public static func `networkErrPath`() -> String { PhoneWords.format("networkErrPath", []) }
+    public static func `networkErrScheme`(`scheme`: String) -> String { PhoneWords.format("networkErrScheme", [`scheme`]) }
+    public static func `networkErrSocks`() -> String { PhoneWords.format("networkErrSocks", []) }
+    public static func `networkErrTooMany`() -> String { PhoneWords.format("networkErrTooMany", []) }
+    public static func `networkOfferBody`(`address`: String) -> String { PhoneWords.format("networkOfferBody", [`address`]) }
+    public static func `networkOfferDecline`() -> String { PhoneWords.format("networkOfferDecline", []) }
+    public static func `networkOfferNote`() -> String { PhoneWords.format("networkOfferNote", []) }
+    public static func `networkOfferOffBody`() -> String { PhoneWords.format("networkOfferOffBody", []) }
+    public static func `networkOfferOffTitle`() -> String { PhoneWords.format("networkOfferOffTitle", []) }
+    public static func `networkOfferOpen`() -> String { PhoneWords.format("networkOfferOpen", []) }
+    public static func `networkOfferTitle`(`address`: String) -> String { PhoneWords.format("networkOfferTitle", [`address`]) }
+    public static func `networkProxyAddressHint`() -> String { PhoneWords.format("networkProxyAddressHint", []) }
+    public static func `networkProxyAddressLabel`() -> String { PhoneWords.format("networkProxyAddressLabel", []) }
+    public static func `networkProxyCheck`() -> String { PhoneWords.format("networkProxyCheck", []) }
+    public static func `networkProxyChecking`() -> String { PhoneWords.format("networkProxyChecking", []) }
+    public static func `networkProxyCleared`() -> String { PhoneWords.format("networkProxyCleared", []) }
+    public static func `networkProxySave`() -> String { PhoneWords.format("networkProxySave", []) }
+    public static func `networkProxySaveFailed`() -> String { PhoneWords.format("networkProxySaveFailed", []) }
+    public static func `networkProxySaved`() -> String { PhoneWords.format("networkProxySaved", []) }
+    public static func `networkProxySaving`() -> String { PhoneWords.format("networkProxySaving", []) }
+    public static func `networkProxySkipHint`() -> String { PhoneWords.format("networkProxySkipHint", []) }
+    public static func `networkProxySkipLabel`() -> String { PhoneWords.format("networkProxySkipLabel", []) }
+    public static func `networkSectionTitle`() -> String { PhoneWords.format("networkSectionTitle", []) }
     public static func `noticeAskInProject`(`ask`: String, `project`: String) -> String { PhoneWords.format("noticeAskInProject", [`ask`, `project`]) }
     public static func `noticeReadyToMerge`() -> String { PhoneWords.format("noticeReadyToMerge", []) }
     public static func `noticeReply`() -> String { PhoneWords.format("noticeReply", []) }
@@ -7255,6 +7288,39 @@ extension PhoneWords {
         "mergedWithBatchWhereItLives": ["change"],
         "mergesNext": [],
         "mergesOnItsOwn": [],
+        "networkCheckDirect": [],
+        "networkCheckNoAnswer": ["host"],
+        "networkCheckNoAnswerTarget": ["target"],
+        "networkCheckNotHttpPlain": ["suggest"],
+        "networkCheckNotHttpTls": ["suggest"],
+        "networkCheckReached": ["target"],
+        "networkCheckRefused": ["status", "target"],
+        "networkErrAddress": ["text"],
+        "networkErrCredentials": [],
+        "networkErrName": ["name"],
+        "networkErrPath": [],
+        "networkErrScheme": ["scheme"],
+        "networkErrSocks": [],
+        "networkErrTooMany": [],
+        "networkOfferBody": ["address"],
+        "networkOfferDecline": [],
+        "networkOfferNote": [],
+        "networkOfferOffBody": [],
+        "networkOfferOffTitle": [],
+        "networkOfferOpen": [],
+        "networkOfferTitle": ["address"],
+        "networkProxyAddressHint": [],
+        "networkProxyAddressLabel": [],
+        "networkProxyCheck": [],
+        "networkProxyChecking": [],
+        "networkProxyCleared": [],
+        "networkProxySave": [],
+        "networkProxySaveFailed": [],
+        "networkProxySaved": [],
+        "networkProxySaving": [],
+        "networkProxySkipHint": [],
+        "networkProxySkipLabel": [],
+        "networkSectionTitle": [],
         "noticeAskInProject": ["ask", "project"],
         "noticeReadyToMerge": [],
         "noticeReply": [],

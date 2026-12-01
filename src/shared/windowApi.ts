@@ -118,6 +118,7 @@ import type {
 } from "./preferences";
 import type { PrivateSiteChange, PrivateSitesView } from "./privateSites";
 import type { AuthNotice, AuthPromptView, ProviderView } from "./providers";
+import type { ProxyChange, ProxyCheck, ProxySetting } from "./proxy";
 import type {
   ModelsCatalogView,
   PiModelRefView,
@@ -955,6 +956,10 @@ export type FirstmateApi = {
     setLocalOrchestrator: (setting: LocalOrchestratorSetting) => Promise<LocalOrchestratorView>;
     onDictation: (listener: (setting: DictationSettings) => void) => () => void;
     getDictation: () => Promise<DictationSettings>;
+    /** This computer's proxy, the two fields as typed to save it, and a Check of an address (docs/proxy.md). */
+    getProxy: () => Promise<ProxySetting>;
+    setProxy: (address: string, skip: string) => Promise<ProxyChange>;
+    checkProxy: (address: string) => Promise<ProxyCheck>;
     setDictation: (setting: DictationSettings) => Promise<DictationSettings>;
     getRunbooks: () => Promise<RunbookView[]>;
     openRunbooksFolder: () => Promise<{ ok: true }>;

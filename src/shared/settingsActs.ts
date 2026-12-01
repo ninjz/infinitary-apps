@@ -9,6 +9,7 @@ import type { IntegrationsView } from "./integrations";
 import type { KeptJobsView, KeptJobView } from "./keptJobs";
 import type { PersonalSnapshot } from "./personal/manifest";
 import type { PrivateSiteChange, PrivateSitesView } from "./privateSites";
+import { proxyLines } from "./proxyActions";
 import type { SecretsView } from "./secrets";
 import { runsForAnotherFirstmate } from "./sshConnection";
 import type { StandbyViews } from "./standby";
@@ -51,6 +52,7 @@ function okText(result: unknown): Record<string, unknown> {
 }
 
 export const settingsActs = {
+  ...proxyLines,
   "update-channel": {
     fields: ["stable", "alpha"],
     area: "general",

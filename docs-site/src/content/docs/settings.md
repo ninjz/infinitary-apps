@@ -48,6 +48,12 @@ See [Your other computers](/your-other-computers/).
   It deletes everything Infinitary keeps here, including tasks, sign-ins, Secrets, settings and paired devices, while projects in your own folders keep every file and commit.
   Press **Reset**, then **Reset Infinitary**, and confirm it is you the way your computer asks.
   See [Reset Infinitary](/update-and-remove/#reset-infinitary).
+- **Network** sends Infinitary's requests through a proxy you run, such as an app on this computer or a server on your network.
+  Type its **Proxy address**, such as `http://127.0.0.1:7890`, and press **Save**; **Check** connects once through it and says what happened.
+  **Skip the proxy for** lists names that always connect directly; this computer and private networks always do.
+  Leave the address empty to connect directly.
+  Your first mate's next turn uses a saved proxy; a crewmate already running keeps its connection until it starts again.
+  Only HTTP and HTTPS proxies without a user name or password work.
 - **Sharing** holds the **Diagnostics** switch, a line on what the update check tells us whatever that switch says, and **What would leave this computer**.
   **Privacy policy** opens our privacy policy, which is in English, in your browser; the phone's Settings → **General** has it too.
   See [What leaves your computer](/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).

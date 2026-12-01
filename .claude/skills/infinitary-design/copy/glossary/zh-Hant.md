@@ -133,6 +133,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | program (a set of task parts) | 程序 | Kept apart from 程式, which means the app. |
 | project | 專案 | Taiwan's word; 項目 is the mainland form and is avoided. |
 | provider | 供應商 | Allowed name on the bill. |
+| proxy | 代理伺服器 | The proxy app's address; the Network section's word. |
 | pull request | pull request | Kept in English as GitHub shows it in Taiwan; Microsoft's 提取要求 is avoided as unfamiliar. |
 | purge (task data) | 清除 | Settings → General's button and its confirm; distinct from 移除 for a device. |
 | push | 推送 | Standard. |

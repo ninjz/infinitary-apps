@@ -174,6 +174,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "device-try-again": { unreadable: "names" },
   "device-restart": { unreadable: "names" },
   "private-site-remove": { unreadable: "names" },
+  "proxy-set": { unreadable: "names" },
   "secret-end-read": { unreadable: "names" },
   "kept-job-check": { unreadable: "read" },
   "decision-use-off": { unreadable: "unchecked" },

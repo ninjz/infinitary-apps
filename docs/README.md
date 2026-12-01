@@ -130,6 +130,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 
 ## Sharing and data
 
+- `proxy.md`: the Network proxy setting, where it applies and what always connects directly.
 - `sharing.md`: Diagnostics and contribution, and what leaves the computer.
 - `feedback.md`: `/feedback`, the issue a person reviews and publishes on Infinitary's own project.
 - `dev-observe.md`: Observe, development observability in development and alpha builds.

@@ -47,6 +47,7 @@ import type { Inbox, IntegrationsService, SavedOutsideData } from "./integration
 import type { JobManager } from "./jobs/jobManager";
 import type { KnowledgeService } from "./knowledge/knowledgeService";
 import type { ServedModels } from "./models/servedModels";
+import type { ProxyService } from "./network/proxyService";
 import type { ObserveService } from "./observe/observeService";
 import type { CardDrafts } from "./orchestrator/cardDrafts";
 import type { CrewSupervisor } from "./orchestrator/crewSupervisor";
@@ -410,6 +411,8 @@ export type CoreServices = {
   preferences: ShellPreferencesService;
   /** The two switches (roadmap 1.4): the one writer of `sharing` and the gate on what leaves for us. */
   sharing: SharingService;
+  /** The proxy setting's one writer (docs/proxy.md). */
+  proxy: ProxyService;
   activity: ActivityStore;
   /** Knowledge (docs/knowledge.md); present in every home, absent only in a helper or test. */
   knowledge?: KnowledgeService;

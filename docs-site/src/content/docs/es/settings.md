@@ -1,5 +1,5 @@
 ---
-source: f07505723c04a6f8
+source: 7e746025ce1e9317
 title: Configuración
 description: Lo que contiene cada sección de Configuración, con General y Apariencia explicadas aquí y un enlace para el resto.
 ---
@@ -49,6 +49,12 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
   Elimina todo lo que Infinitary guarda aquí, incluidas las tareas, los inicios de sesión, los Secretos, la configuración y los dispositivos vinculados, mientras que los proyectos en tus propias carpetas conservan todos sus archivos y commits.
   Presiona **Restablecer**, luego **Restablecer Infinitary**, y confirma que eres tú como te lo pida tu computadora.
   Consulta [Restablecer Infinitary](/es/update-and-remove/#reset-infinitary).
+- **Red** envía las solicitudes de Infinitary a través de un proxy que tú mismo ejecutas, como una app en este ordenador o un servidor de tu red.
+  Escribe su **Dirección del proxy**, como `http://127.0.0.1:7890`, y pulsa **Guardar**; **Comprobar** se conecta una vez a través de él y te dice qué pasó.
+  **No usar el proxy con** enumera nombres que siempre se conectan directamente; este ordenador y las redes privadas siempre lo hacen.
+  Deja la dirección vacía para conectarte directamente.
+  El siguiente turno de tu primer oficial usa el proxy guardado; un tripulante que ya esté en marcha conserva su conexión hasta que vuelva a empezar.
+  Solo funcionan los proxies HTTP y HTTPS sin usuario ni contraseña.
 - **Compartir** contiene el interruptor **Diagnósticos**, una línea sobre lo que nos dice la búsqueda de actualizaciones diga lo que diga ese interruptor, y **Lo que saldría de esta computadora**.
   **Política de privacidad** abre nuestra política de privacidad, que está en inglés, en tu navegador; la Configuración del teléfono → **General** también la tiene.
   Consulta [Lo que sale de tu computadora](/es/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).

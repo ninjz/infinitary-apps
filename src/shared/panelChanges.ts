@@ -160,6 +160,10 @@ export const PANEL_CHANGES = {
   "panel-ask-again": ["consent", "A panel's integration ask is answered on its own card"],
   "decision-use-off": true,
   "private-site-remove": true,
+  "proxy-set": [
+    "consent",
+    "Sends every request through a proxy, which sees where the app connects",
+  ],
   "secret-end-read": ["credential", "A permission to read secrets"],
   "device-keep": true,
   "home-move-cancel": true,

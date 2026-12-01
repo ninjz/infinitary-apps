@@ -11,6 +11,7 @@ import {
   personalPanelsSchema,
   shellPreferencesSchema,
 } from "../preferences";
+import { proxyChangeSchema, proxyCheckSchema, proxySettingSchema } from "../proxy";
 import { runbookViewSchema } from "../runbooks";
 import {
   phoneDiagnosticSchema,
@@ -248,6 +249,29 @@ export const settingsChannels = {
     reach: "home",
     request: z.tuple([dictationSettingsSchema]),
     response: dictationSettingsSchema,
+  },
+  // The captain's proxy for this computer (docs/proxy.md). A change names the
+  // address and the skip list as typed; the answer says what was kept or why not.
+  "inf:network:proxy:get": {
+    effect: "read",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([]),
+    response: proxySettingSchema,
+  },
+  "inf:network:proxy:set": {
+    effect: "change",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([z.string().max(2_048), z.string().max(20_000)]),
+    response: proxyChangeSchema,
+  },
+  "inf:network:proxy:check": {
+    effect: "read",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([z.string().max(2_048)]),
+    response: proxyCheckSchema,
   },
   "inf:settings:runbooks:get": {
     effect: "read",

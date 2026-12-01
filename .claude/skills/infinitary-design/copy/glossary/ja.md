@@ -140,6 +140,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | private network | プライベートネットワーク | A network that joins computers wherever they are. |
 | project | プロジェクト | Standard. |
 | provider | プロバイダー | Long-vowel mark per current Microsoft and Apple style. |
+| proxy | プロキシ | The proxy app's address; the Network section's word. |
 | pull request | プルリクエスト | GitHub's own Japanese interface says プルリクエスト. |
 | purge (task data) | 消去 | Settings → General's button and its confirm; distinct from 削除 for a device. |
 | push | プッシュ | 「ブランチをプッシュしました」. |

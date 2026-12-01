@@ -134,6 +134,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | prompt (a task's) | 요청 | "Task prompt" is 작업 요청 |
 | prompt (an automation's words) | 메시지 | What the first mate gets; "Prompt as sent" is 보낸 그대로의 메시지 |
 | provider | 제공자 | |
+| proxy | 프록시 | The proxy app's address; the Network section's word. |
 | pull request | 끌어오기 요청 | GitHub's own Korean docs say 끌어오기 요청 |
 | purge (task data) | 완전 삭제, 완전히 삭제하다 | Stronger than 삭제 alone, for removing every task at once |
 | push | 푸시 | "Pushed the branch" is 분기를 푸시했어요 |

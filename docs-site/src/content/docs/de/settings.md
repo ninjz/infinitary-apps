@@ -1,5 +1,5 @@
 ---
-source: f07505723c04a6f8
+source: 7e746025ce1e9317
 title: Einstellungen
 description: Was jeder Bereich der Einstellungen enthält – Allgemein und Erscheinungsbild hier erklärt, für den Rest ein Link.
 ---
@@ -49,6 +49,12 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
   Es löscht alles, was Infinitary hier aufbewahrt, darunter Aufgaben, Anmeldungen, Geheimnisse, Einstellungen und gekoppelte Geräte, während Projekte in deinen eigenen Ordnern jede Datei und jeden Commit behalten.
   Drück auf **Zurücksetzen**, dann auf **Infinitary zurücksetzen**, und bestätige, dass du es bist, so wie dein Computer es verlangt.
   Siehe [Infinitary zurücksetzen](/de/update-and-remove/#reset-infinitary).
+- **Netzwerk** schickt die Anfragen von Infinitary über einen Proxy, den du selbst betreibst, etwa eine App auf diesem Computer oder einen Server in deinem Netzwerk.
+  Gib seine **Proxy-Adresse** ein, etwa `http://127.0.0.1:7890`, und klicke auf **Sichern**; **Prüfen** verbindet einmal über ihn und sagt dir, was passiert ist.
+  **Proxy überspringen für** listet Namen auf, die sich immer direkt verbinden; dieser Computer und private Netzwerke tun das immer.
+  Lass die Adresse leer, um direkt zu verbinden.
+  Der nächste Zug deines ersten Offiziers nutzt den gesicherten Proxy; ein bereits laufendes Crewmitglied behält seine Verbindung, bis es neu startet.
+  Es funktionieren nur HTTP- und HTTPS-Proxys ohne Benutzernamen und Passwort.
 - **Teilen** enthält den Schalter **Diagnose**, eine Zeile dazu, was die Update-Prüfung uns unabhängig von diesem Schalter mitteilt, und **Was diesen Computer verlassen würde**.
   **Datenschutzerklärung** öffnet unsere Datenschutzerklärung, die auf Englisch ist, in deinem Browser; die Einstellungen des Telefons → **Allgemein** haben sie auch.
   Siehe [Was deinen Computer verlässt](/de/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).

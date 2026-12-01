@@ -135,6 +135,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | project | 项目 | Mainland term. |
 | prompt (the words the first mate gets) | 提示 | As in 任务提示. |
 | provider | 服务商 | |
+| proxy | 代理 | The proxy app's address; the Network section's word. |
 | pull request | 拉取请求 | GitHub's own Simplified Chinese docs say 拉取请求. |
 | purge (task data) | 清除 | Settings → General's button and its confirm; distinct from 移除 for a device. |
 | push | 推送 | |

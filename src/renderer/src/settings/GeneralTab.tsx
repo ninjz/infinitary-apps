@@ -20,6 +20,7 @@ import { isView } from "../devices/viewWords";
 import { purgedTasksText, YOUR_PANELS_WORDS } from "./generalWords";
 import { HomeUpdateRow } from "./HomeUpdateRow";
 import { LocalSeatSection } from "./LocalSeatSection";
+import { NetworkSection } from "./NetworkSection";
 import { ResetRow } from "./ResetRow";
 import { SharingSection } from "./SharingSection";
 import { ROW_GAP, SECTION_GAP, SectionLabel, SettingRow } from "./settingRows";
@@ -672,6 +673,7 @@ export function GeneralTab() {
         {/* On a computer that controls another's first mate, the row resets both (docs/reset.md). */}
         {!remote ? <ResetRow /> : thisMac.homeResets && <ResetRow home={thisMac.name} />}
       </div>
+      {!remote && <NetworkSection />}
       <SharingSection />
       {/* In Secrets wherever this window offers it (WebsiteSignInsSection.tsx). */}
       {!signInsInSecrets && <WebsiteSignInsSection />}

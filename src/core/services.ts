@@ -59,6 +59,7 @@ import { startHomeIntegrations } from "./integrations/homeIntegrations";
 import { type JobExit, JobManager, jobExitWake } from "./jobs/jobManager";
 import { startHomeKnowledge } from "./knowledge/homeKnowledge";
 import { CATALOG_REFRESH_EVERY_MS, createAccountStore } from "./models/accountStore";
+import { ProxyService } from "./network/proxyService";
 import { isObserveEnabled } from "./observe/gate";
 import { ObserveService } from "./observe/observeService";
 import { createCrewmateTranscriptResolver } from "./observe/transcriptSource";
@@ -343,6 +344,17 @@ export async function createServices(
       count: (since) => tasks.decisionBacklogCount(since),
     },
   });
+  // The captain's proxy (docs/proxy.md) takes hold before anything below
+  // makes a request, and a save restarts the first mate's idle client so its
+  // next turn runs with the new environment.
+  const proxy = new ProxyService(settings, {
+    applyHost: host.applyNetworkProxy,
+    changed: () => {
+      const account = firstmateForSeat?.boundAccount();
+      if (account) void firstmateForSeat?.rebind(account);
+    },
+  });
+  proxy.start();
   // The launch event, and whatever an earlier run left unsent.
   sharing.start();
   // Safe-mode boot (talk-to-personalize Step 5): before anything a personal
@@ -1715,6 +1727,7 @@ export async function createServices(
     runbooks,
     preferences,
     sharing,
+    proxy,
     activity,
     knowledge,
     updateChecker,

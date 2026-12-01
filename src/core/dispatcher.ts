@@ -1074,6 +1074,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:dictation", services.settings.getDictation());
       return services.settings.getDictation();
     },
+    "inf:network:proxy:get": () => services.proxy.get(),
+    "inf:network:proxy:set": (address, skip) => services.proxy.save(address, skip),
+    "inf:network:proxy:check": (address) => services.proxy.check(address),
     ...plainSettingsChannels(services),
     "inf:settings:notifications:get": () => services.settings.getNotificationsEnabled(),
 

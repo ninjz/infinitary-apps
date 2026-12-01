@@ -144,6 +144,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | prompt (an automation's words) | الرسالة | What the first mate gets. |
 | prototype | تجربة أولية | "نموذج" names a model. |
 | provider | مزوّد | |
+| proxy | وكيل | As in "وكيل HTTP"; the proxy app is "تطبيق الوكيل". |
 | pull request | طلب سحب | The term Arabic Git and GitHub material uses; masculine. |
 | purge (task data) | محو | Stronger than "حذف", for removing every task at once; "مُحيت" for "purged". |
 | push | دفع | "دُفع الفرع" for "Pushed the branch". |

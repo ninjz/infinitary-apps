@@ -125,6 +125,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | project | projet | |
 | prompt (an automation's) | consigne | What the second is told on a schedule, as in "Consigne de la tâche". |
 | provider | fournisseur | |
+| proxy | proxy | Masculine noun, as in "votre app de proxy". |
 | pull request | demande de tirage | GitHub's own French docs say "demande de tirage"; feminine, so a merged one is "fusionnée". |
 | purge (task data) | effacer | "Effacer les données des tâches", "{count} tâches effacées"; plainer than "purger". |
 | push | pousser | GitHub's French docs say "pousser"; "Branche poussée". |

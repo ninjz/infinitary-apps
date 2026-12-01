@@ -127,6 +127,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | project | proyecto | |
 | prompt (an automation's) | indicación | What the first mate is told on a schedule, as in "Indicación de la tarea"; never "prompt". |
 | provider | proveedor | |
+| proxy | proxy | Lowercase noun, as in "tu app de proxy". |
 | pull request | solicitud de incorporación de cambios | GitHub's own Spanish docs say "solicitud de incorporación de cambios"; feminine; kept whole even in labels so one thing keeps one name. |
 | purge (task data) | eliminar | "Eliminar los datos de las tareas", "{count} tareas eliminadas"; plainer than "purgar". |
 | push | insertar | GitHub's Spanish docs say "insertar" for git push: "Insertó la rama". |

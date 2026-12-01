@@ -125,6 +125,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | project | projeto | |
 | prompt (an automation's) | pedido | What the first mate is told on a schedule, as in "Pedido da tarefa". |
 | provider | provedor | |
+| proxy | proxy | Masculine noun: "o proxy". |
 | pull request | solicitação de pull | GitHub's own Portuguese docs say "solicitação de pull"; feminine. |
 | purge (task data) | excluir | "Excluir dados das tarefas", "{count} tarefas excluídas"; plainer than "purgar". |
 | push | push, fazer push | As in GitHub's Portuguese docs: "Fez push do branch". |

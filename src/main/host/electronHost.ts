@@ -2,7 +2,7 @@ import type { HostCapabilities } from "@core/host";
 import type { SecretClipboard } from "@core/secrets/clipboard";
 import * as m from "@shared/i18n/messages.generated";
 import { type BuildFlavor, userDataFolderFor } from "@shared/userDataFolders";
-import { app, clipboard, dialog, Notification, shell } from "electron";
+import { app, clipboard, dialog, Notification, session, shell } from "electron";
 import { hostDesktop, hostPlatform, hostPlatformProfile } from "../../core/platform";
 import { createMediaProbe, createTypefaceProbe } from "../mediaProbe";
 import { noteNoticedCard, noteNotifiedCard } from "../notifiedCard";
@@ -15,6 +15,7 @@ import { createDesktopKeychain } from "./electronKeychain";
 import { createLinuxSecretClipboard } from "./linuxSecretClipboard";
 import { macUpdateStandIn } from "./macUpdateStandIn";
 import { createMacUpdateDriver } from "./macUpdates";
+import { sessionProxyConfig } from "./networkProxy";
 import { captureDockedPanel } from "./panelCapture";
 import { createPanelProcessSpawner } from "./panelProcess";
 import { createProgramProcessSpawner } from "./programProcess";
@@ -222,6 +223,10 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
       const standIn = macUpdateStandIn(process.env, app.isPackaged);
       return standIn ? { macUpdates: standIn } : {};
     })(),
+    applyNetworkProxy: async (setting) => {
+      await app.whenReady();
+      await session.defaultSession.setProxy(sessionProxyConfig(setting));
+    },
     ...(options.openOwnWindow ? { openOwnWindow: options.openOwnWindow } : {}),
     ...(options.resetForController ? { resetForController: options.resetForController } : {}),
     ...(options.installedKeys ? { installedKeys: options.installedKeys } : {}),

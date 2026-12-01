@@ -53091,6 +53091,909 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Merges on its own`;
   }
+  function networkCheckDirect() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُعيَّن وكيل، لذلك تتصل الطلبات مباشرة.`;
+      case "de":
+        return `Es ist kein Proxy eingerichtet, daher verbinden sich Anfragen direkt.`;
+      case "es":
+        return `No hay ningún proxy configurado, así que las solicitudes se conectan directamente.`;
+      case "fr":
+        return `Aucun proxy n’est défini : les requêtes se connectent directement.`;
+      case "ja":
+        return `プロキシは設定されていないため、リクエストは直接接続されます。`;
+      case "ko":
+        return `프록시가 설정되어 있지 않아 요청이 직접 연결됩니다.`;
+      case "pt-BR":
+        return `Nenhum proxy está definido, então as solicitações se conectam diretamente.`;
+      case "zh-Hans":
+        return `未设置代理，请求将直接连接。`;
+      case "zh-Hant":
+        return `未設定代理伺服器，請求將直接連線。`;
+      case "en-XA":
+        return `[Ñö þŕöẋý îš šéţ, šö ŕéǫûéšţš çöññéçţ ðîŕéçţļý. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No proxy is set, so requests connect directly.‬`;
+    }
+    return `No proxy is set, so requests connect directly.`;
+  }
+  function networkCheckNoAnswer(input2) {
+    const host = input2.host;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يردّ شيء على ${host}. تأكّد من أن تطبيق الوكيل يعمل وأن المنفذ هو منفذ HTTP الخاص به.`;
+      case "de":
+        return `Unter ${host} hat nichts geantwortet. Prüfe, ob deine Proxy-App läuft und ob der Port ihr HTTP-Port ist.`;
+      case "es":
+        return `No respondió nada en ${host}. Comprueba que tu app de proxy esté en marcha y que el puerto sea su puerto HTTP.`;
+      case "fr":
+        return `Rien n’a répondu à ${host}. Vérifiez que votre app de proxy est lancée et que le port est bien son port HTTP.`;
+      case "ja":
+        return `${host} から応答がありません。プロキシアプリが起動していることと、そのポートがプロキシアプリの HTTP ポートであることを確認してください。`;
+      case "ko":
+        return `${host}에서 응답이 없습니다. 프록시 앱이 실행 중인지, 그리고 해당 포트가 프록시 앱의 HTTP 포트인지 확인하세요.`;
+      case "pt-BR":
+        return `Nada respondeu em ${host}. Confira se o app do seu proxy está em execução e se a porta é a porta HTTP dele.`;
+      case "zh-Hans":
+        return `${host} 没有响应。请确认你的代理应用正在运行，并且该端口是它的 HTTP 端口。`;
+      case "zh-Hant":
+        return `${host} 沒有回應。請確認你的代理伺服器 App 正在執行，而且該連接埠是它的 HTTP 連接埠。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ áñšŵéŕéð áţ ${host}. Çĥéçķ ţĥáţ ýöûŕ þŕöẋý áþþ îš ŕûññîñĝ áñð ţĥáţ ţĥé þöŕţ îš îţš ĤŢŢÞ þöŕţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing answered at ‬${host}‮. Check that your proxy app is running and that the port is its HTTP port.‬`;
+    }
+    return `Nothing answered at ${host}. Check that your proxy app is running and that the port is its HTTP port.`;
+  }
+  function networkCheckNoAnswerTarget(input2) {
+    const target = input2.target;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يردّ ${target} عبر الوكيل.`;
+      case "de":
+        return `${target} hat nicht über den Proxy geantwortet.`;
+      case "es":
+        return `${target} no respondió a través del proxy.`;
+      case "fr":
+        return `${target} n’a pas répondu via le proxy.`;
+      case "ja":
+        return `${target} はプロキシ経由で応答しませんでした。`;
+      case "ko":
+        return `${target}이(가) 프록시를 통해 응답하지 않았습니다.`;
+      case "pt-BR":
+        return `${target} não respondeu pelo proxy.`;
+      case "zh-Hans":
+        return `${target} 未通过代理响应。`;
+      case "zh-Hant":
+        return `${target} 未透過代理伺服器回應。`;
+      case "en-XA":
+        return `[${target} ðîð ñöţ áñšŵéŕ ţĥŕöûĝĥ ţĥé þŕöẋý. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${target}‮ did not answer through the proxy.‬`;
+    }
+    return `${target} did not answer through the proxy.`;
+  }
+  function networkCheckNotHttpPlain(input2) {
+    const suggest = input2.suggest;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يردّ هذا العنوان كوكيل HTTP. إذا كان تطبيق الوكيل يستخدم TLS فجرّب ${suggest}.`;
+      case "de":
+        return `Diese Adresse hat nicht wie ein HTTP-Proxy geantwortet. Wenn deine Proxy-App TLS verwendet, versuche ${suggest}.`;
+      case "es":
+        return `Esa dirección no respondió como un proxy HTTP. Si tu app de proxy usa TLS, prueba con ${suggest}.`;
+      case "fr":
+        return `Cette adresse n’a pas répondu comme un proxy HTTP. Si votre app de proxy utilise TLS, essayez ${suggest}.`;
+      case "ja":
+        return `そのアドレスは HTTP プロキシとして応答しませんでした。プロキシアプリが TLS を使う場合は ${suggest} を試してください。`;
+      case "ko":
+        return `해당 주소가 HTTP 프록시로 응답하지 않았습니다. 프록시 앱이 TLS를 사용한다면 ${suggest}을(를) 시도해 보세요.`;
+      case "pt-BR":
+        return `Esse endereço não respondeu como um proxy HTTP. Se o app do seu proxy usa TLS, tente ${suggest}.`;
+      case "zh-Hans":
+        return `该地址没有按 HTTP 代理响应。如果你的代理应用使用 TLS，请试试 ${suggest}。`;
+      case "zh-Hant":
+        return `該位址沒有以 HTTP 代理伺服器的方式回應。如果你的代理伺服器 App 使用 TLS，請試試 ${suggest}。`;
+      case "en-XA":
+        return `[Ţĥáţ áððŕéšš ðîð ñöţ áñšŵéŕ áš áñ ĤŢŢÞ þŕöẋý. Îƒ ýöûŕ þŕöẋý áþþ ûšéš ŢĻŠ, ţŕý ${suggest}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That address did not answer as an HTTP proxy. If your proxy app uses TLS, try ‬${suggest}‮.‬`;
+    }
+    return `That address did not answer as an HTTP proxy. If your proxy app uses TLS, try ${suggest}.`;
+  }
+  function networkCheckNotHttpTls(input2) {
+    const suggest = input2.suggest;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يردّ هذا العنوان كوكيل HTTPS. إذا كان تطبيق الوكيل وكيل HTTP عاديًا فجرّب ${suggest}.`;
+      case "de":
+        return `Diese Adresse hat nicht wie ein HTTPS-Proxy geantwortet. Wenn deine Proxy-App ein einfacher HTTP-Proxy ist, versuche ${suggest}.`;
+      case "es":
+        return `Esa dirección no respondió como un proxy HTTPS. Si tu app de proxy es un proxy HTTP normal, prueba con ${suggest}.`;
+      case "fr":
+        return `Cette adresse n’a pas répondu comme un proxy HTTPS. Si votre app de proxy est un proxy HTTP simple, essayez ${suggest}.`;
+      case "ja":
+        return `そのアドレスは HTTPS プロキシとして応答しませんでした。プロキシアプリが通常の HTTP プロキシの場合は ${suggest} を試してください。`;
+      case "ko":
+        return `해당 주소가 HTTPS 프록시로 응답하지 않았습니다. 프록시 앱이 일반 HTTP 프록시라면 ${suggest}을(를) 시도해 보세요.`;
+      case "pt-BR":
+        return `Esse endereço não respondeu como um proxy HTTPS. Se o app do seu proxy é um proxy HTTP simples, tente ${suggest}.`;
+      case "zh-Hans":
+        return `该地址没有按 HTTPS 代理响应。如果你的代理应用是普通 HTTP 代理，请试试 ${suggest}。`;
+      case "zh-Hant":
+        return `該位址沒有以 HTTPS 代理伺服器的方式回應。如果你的代理伺服器 App 是一般的 HTTP 代理伺服器，請試試 ${suggest}。`;
+      case "en-XA":
+        return `[Ţĥáţ áððŕéšš ðîð ñöţ áñšŵéŕ áš áñ ĤŢŢÞŠ þŕöẋý. Îƒ ýöûŕ þŕöẋý áþþ îš á þļáîñ ĤŢŢÞ þŕöẋý, ţŕý ${suggest}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That address did not answer as an HTTPS proxy. If your proxy app is a plain HTTP proxy, try ‬${suggest}‮.‬`;
+    }
+    return `That address did not answer as an HTTPS proxy. If your proxy app is a plain HTTP proxy, try ${suggest}.`;
+  }
+  function networkCheckReached(input2) {
+    const target = input2.target;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم الوصول إلى ${target} عبر الوكيل.`;
+      case "de":
+        return `${target} wurde über deinen Proxy erreicht.`;
+      case "es":
+        return `Se llegó a ${target} a través de tu proxy.`;
+      case "fr":
+        return `${target} a été atteint via votre proxy.`;
+      case "ja":
+        return `プロキシ経由で ${target} に接続できました。`;
+      case "ko":
+        return `프록시를 통해 ${target}에 연결했습니다.`;
+      case "pt-BR":
+        return `${target} foi alcançado pelo seu proxy.`;
+      case "zh-Hans":
+        return `已通过你的代理连接到 ${target}。`;
+      case "zh-Hant":
+        return `已透過你的代理伺服器連線到 ${target}。`;
+      case "en-XA":
+        return `[Ŕéáçĥéð ${target} ţĥŕöûĝĥ ýöûŕ þŕöẋý. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Reached ‬${target}‮ through your proxy.‬`;
+    }
+    return `Reached ${target} through your proxy.`;
+  }
+  function networkCheckRefused(input2) {
+    const status = input2.status;
+    const target = input2.target;
+    switch (currentLanguage()) {
+      case "ar":
+        return `رفض الوكيل الاتصال بـ ${target} (كان ردّه ${status}).`;
+      case "de":
+        return `Der Proxy hat die Verbindung zu ${target} abgelehnt (Antwort: ${status}).`;
+      case "es":
+        return `El proxy rechazó la conexión con ${target} (respondió ${status}).`;
+      case "fr":
+        return `Le proxy a refusé la connexion à ${target} (il a répondu ${status}).`;
+      case "ja":
+        return `プロキシが ${target} への接続を拒否しました（応答: ${status}）。`;
+      case "ko":
+        return `프록시가 ${target}에 대한 연결을 거부했습니다(응답: ${status}).`;
+      case "pt-BR":
+        return `O proxy recusou a conexão com ${target} (respondeu ${status}).`;
+      case "zh-Hans":
+        return `代理拒绝了到 ${target} 的连接（它返回 ${status}）。`;
+      case "zh-Hant":
+        return `代理伺服器拒絕了與 ${target} 的連線（它回應 ${status}）。`;
+      case "en-XA":
+        return `[Ţĥé þŕöẋý ŕéƒûšéð ţĥé çöññéçţîöñ ţö ${target} (îţ áñšŵéŕéð ${status}). ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The proxy refused the connection to ‬${target}‮ (it answered ‬${status}‮).‬`;
+    }
+    return `The proxy refused the connection to ${target} (it answered ${status}).`;
+  }
+  function networkErrAddress(input2) {
+    const text = input2.text;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«${text}» ليس عنوانًا. أدخل عنوانًا مثل http://127.0.0.1:7890.`;
+      case "de":
+        return `„${text}“ ist keine Adresse. Gib eine wie http://127.0.0.1:7890 ein.`;
+      case "es":
+        return `«${text}» no es una dirección. Escribe una como http://127.0.0.1:7890.`;
+      case "fr":
+        return `« ${text} » n’est pas une adresse. Saisissez-en une comme http://127.0.0.1:7890.`;
+      case "ja":
+        return `「${text}」はアドレスではありません。http://127.0.0.1:7890 のようなアドレスを入力してください。`;
+      case "ko":
+        return `"${text}"은(는) 주소가 아닙니다. http://127.0.0.1:7890 같은 주소를 입력하세요.`;
+      case "pt-BR":
+        return `“${text}” não é um endereço. Digite um como http://127.0.0.1:7890.`;
+      case "zh-Hans":
+        return `“${text}”不是有效的地址。请填写类似 http://127.0.0.1:7890 的地址。`;
+      case "zh-Hant":
+        return `「${text}」不是有效的位址。請輸入類似 http://127.0.0.1:7890 的位址。`;
+      case "en-XA":
+        return `["${text}" îš ñöţ áñ áððŕéšš. Ĝîṽé öñé šûçĥ áš ĥţţþ://127.0.0.1:7890. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮"‬${text}‮" is not an address. Give one such as http://127.0.0.1:7890.‬`;
+    }
+    return `"${text}" is not an address. Give one such as http://127.0.0.1:7890.`;
+  }
+  function networkErrCredentials() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الوكيل الذي يتطلب اسم مستخدم أو كلمة مرور غير مدعوم بعد. أدخل عنوانه فقط.`;
+      case "de":
+        return `Ein Proxy, der Benutzernamen oder Passwort verlangt, wird noch nicht unterstützt. Gib nur seine Adresse ein.`;
+      case "es":
+        return `Todavía no se admite un proxy que pida usuario o contraseña. Escribe solo su dirección.`;
+      case "fr":
+        return `Un proxy qui demande un nom d’utilisateur ou un mot de passe n’est pas encore pris en charge. Saisissez son adresse seule.`;
+      case "ja":
+        return `ユーザ名やパスワードが必要なプロキシにはまだ対応していません。アドレスだけを入力してください。`;
+      case "ko":
+        return `사용자 이름이나 암호가 필요한 프록시는 아직 지원하지 않습니다. 주소만 입력하세요.`;
+      case "pt-BR":
+        return `Ainda não há suporte para um proxy que exige nome de usuário ou senha. Digite apenas o endereço dele.`;
+      case "zh-Hans":
+        return `暂不支持需要用户名或密码的代理。请只填写它的地址。`;
+      case "zh-Hant":
+        return `尚不支援需要使用者名稱或密碼的代理伺服器。請只輸入它的位址。`;
+      case "en-XA":
+        return `[Å þŕöẋý ţĥáţ ñééðš á ûšéŕ ñáɱé öŕ þáššŵöŕð îš ñöţ šûþþöŕţéð ýéţ. Ĝîṽé îţš áððŕéšš áļöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A proxy that needs a user name or password is not supported yet. Give its address alone.‬`;
+    }
+    return `A proxy that needs a user name or password is not supported yet. Give its address alone.`;
+  }
+  function networkErrName(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«${name}» ليس اسمًا. أدخل اسمًا مثل github.com أو لاحقة مثل .corp.example.`;
+      case "de":
+        return `„${name}“ ist kein Name. Gib einen Namen wie github.com oder eine Endung wie .corp.example ein.`;
+      case "es":
+        return `«${name}» no es un nombre. Escribe un nombre como github.com o un sufijo como .corp.example.`;
+      case "fr":
+        return `« ${name} » n’est pas un nom. Saisissez un nom comme github.com ou un suffixe comme .corp.example.`;
+      case "ja":
+        return `「${name}」は名前ではありません。github.com のような名前、または .corp.example のようなサフィックスを入力してください。`;
+      case "ko":
+        return `"${name}"은(는) 이름이 아닙니다. github.com 같은 이름이나 .corp.example 같은 접미사를 입력하세요.`;
+      case "pt-BR":
+        return `“${name}” não é um nome. Digite um nome como github.com ou um sufixo como .corp.example.`;
+      case "zh-Hans":
+        return `“${name}”不是有效的名称。请填写类似 github.com 的名称，或类似 .corp.example 的后缀。`;
+      case "zh-Hant":
+        return `「${name}」不是有效的名稱。請輸入類似 github.com 的名稱，或類似 .corp.example 的後綴。`;
+      case "en-XA":
+        return `["${name}" îš ñöţ á ñáɱé. Ĝîṽé á ñáɱé šûçĥ áš ĝîţĥûƀ.çöɱ, öŕ á šûƒƒîẋ šûçĥ áš .çöŕþ.éẋáɱþļé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮"‬${name}‮" is not a name. Give a name such as github.com, or a suffix such as .corp.example.‬`;
+    }
+    return `"${name}" is not a name. Give a name such as github.com, or a suffix such as .corp.example.`;
+  }
+  function networkErrPath() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدخل عنوان الوكيل فقط، مثل http://127.0.0.1:7890، وليس صفحة أو ملف PAC.`;
+      case "de":
+        return `Gib nur die Adresse des Proxys ein, etwa http://127.0.0.1:7890, keine Seite und keine PAC-Datei.`;
+      case "es":
+        return `Escribe solo la dirección del proxy, como http://127.0.0.1:7890, no una página ni un archivo PAC.`;
+      case "fr":
+        return `Saisissez l’adresse du proxy seule, comme http://127.0.0.1:7890, et non une page ou un fichier PAC.`;
+      case "ja":
+        return `プロキシのアドレスだけを入力してください（例: http://127.0.0.1:7890）。ページや PAC ファイルは使えません。`;
+      case "ko":
+        return `프록시 주소만 입력하세요(예: http://127.0.0.1:7890). 페이지나 PAC 파일은 사용할 수 없습니다.`;
+      case "pt-BR":
+        return `Digite apenas o endereço do proxy, como http://127.0.0.1:7890, e não uma página ou um arquivo PAC.`;
+      case "zh-Hans":
+        return `请只填写代理的地址，例如 http://127.0.0.1:7890，不要填写网页或 PAC 文件。`;
+      case "zh-Hant":
+        return `請只輸入代理伺服器的位址，例如 http://127.0.0.1:7890，不要輸入網頁或 PAC 檔案。`;
+      case "en-XA":
+        return `[Ĝîṽé ţĥé þŕöẋý'š áððŕéšš áļöñé, šûçĥ áš ĥţţþ://127.0.0.1:7890, ñöţ á þáĝé öŕ á ÞÅÇ ƒîļé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Give the proxy's address alone, such as http://127.0.0.1:7890, not a page or a PAC file.‬`;
+    }
+    return `Give the proxy's address alone, such as http://127.0.0.1:7890, not a page or a PAC file.`;
+  }
+  function networkErrScheme(input2) {
+    const scheme = input2.scheme;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«${scheme}://» ليس عنوان وكيل يمكن لـ Infinitary استخدامه. أدخل عنوانًا يبدأ بـ http:// أو https://.`;
+      case "de":
+        return `„${scheme}://“ ist keine Proxy-Adresse, die Infinitary verwenden kann. Gib eine Adresse mit http:// oder https:// ein.`;
+      case "es":
+        return `«${scheme}://» no es una dirección de proxy que Infinitary pueda usar. Escribe una dirección http:// o https://.`;
+      case "fr":
+        return `« ${scheme}:// » n’est pas une adresse de proxy qu’Infinitary peut utiliser. Saisissez une adresse http:// ou https://.`;
+      case "ja":
+        return `「${scheme}://」は Infinitary で使えるプロキシのアドレスではありません。http:// または https:// のアドレスを入力してください。`;
+      case "ko":
+        return `"${scheme}://"은(는) Infinitary에서 사용할 수 있는 프록시 주소가 아닙니다. http:// 또는 https:// 주소를 입력하세요.`;
+      case "pt-BR":
+        return `“${scheme}://” não é um endereço de proxy que o Infinitary possa usar. Digite um endereço http:// ou https://.`;
+      case "zh-Hans":
+        return `“${scheme}://”不是 Infinitary 可以使用的代理地址。请填写 http:// 或 https:// 地址。`;
+      case "zh-Hant":
+        return `「${scheme}://」不是 Infinitary 可以使用的代理伺服器位址。請輸入 http:// 或 https:// 位址。`;
+      case "en-XA":
+        return `["${scheme}://" îš ñöţ á þŕöẋý áððŕéšš Îñƒîñîţáŕý çáñ ûšé. Ĝîṽé áñ ĥţţþ:// öŕ ĥţţþš:// áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮"‬${scheme}‮://" is not a proxy address Infinitary can use. Give an http:// or https:// address.‬`;
+    }
+    return `"${scheme}://" is not a proxy address Infinitary can use. Give an http:// or https:// address.`;
+  }
+  function networkErrSocks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وكيل SOCKS غير مدعوم. استخدم منفذ HTTP لتطبيق الوكيل، مثل http://127.0.0.1:7890.`;
+      case "de":
+        return `Ein SOCKS-Proxy wird nicht unterstützt. Verwende den HTTP-Port deiner Proxy-App, etwa http://127.0.0.1:7890.`;
+      case "es":
+        return `No se admite un proxy SOCKS. Usa el puerto HTTP de tu app de proxy, como http://127.0.0.1:7890.`;
+      case "fr":
+        return `Un proxy SOCKS n’est pas pris en charge. Utilisez le port HTTP de votre app de proxy, comme http://127.0.0.1:7890.`;
+      case "ja":
+        return `SOCKS プロキシには対応していません。プロキシアプリの HTTP ポートを使ってください（例: http://127.0.0.1:7890）。`;
+      case "ko":
+        return `SOCKS 프록시는 지원하지 않습니다. 프록시 앱의 HTTP 포트를 사용하세요(예: http://127.0.0.1:7890).`;
+      case "pt-BR":
+        return `Não há suporte para proxy SOCKS. Use a porta HTTP do app do seu proxy, como http://127.0.0.1:7890.`;
+      case "zh-Hans":
+        return `暂不支持 SOCKS 代理。请使用你的代理应用的 HTTP 端口，例如 http://127.0.0.1:7890。`;
+      case "zh-Hant":
+        return `不支援 SOCKS 代理伺服器。請使用你的代理伺服器 App 的 HTTP 連接埠，例如 http://127.0.0.1:7890。`;
+      case "en-XA":
+        return `[Å ŠÖÇĶŠ þŕöẋý îš ñöţ šûþþöŕţéð. Ûšé ýöûŕ þŕöẋý áþþ'š ĤŢŢÞ þöŕţ, šûçĥ áš ĥţţþ://127.0.0.1:7890. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A SOCKS proxy is not supported. Use your proxy app's HTTP port, such as http://127.0.0.1:7890.‬`;
+    }
+    return `A SOCKS proxy is not supported. Use your proxy app's HTTP port, such as http://127.0.0.1:7890.`;
+  }
+  function networkErrTooMany() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدخل 200 اسم كحد أقصى.`;
+      case "de":
+        return `Gib höchstens 200 Namen ein.`;
+      case "es":
+        return `Escribe 200 nombres como máximo.`;
+      case "fr":
+        return `Saisissez 200 noms au plus.`;
+      case "ja":
+        return `名前は最大 200 件まで入力できます。`;
+      case "ko":
+        return `이름은 최대 200개까지 입력할 수 있습니다.`;
+      case "pt-BR":
+        return `Digite no máximo 200 nomes.`;
+      case "zh-Hans":
+        return `最多填写 200 个名称。`;
+      case "zh-Hant":
+        return `最多輸入 200 個名稱。`;
+      case "en-XA":
+        return `[Ĝîṽé áţ ɱöšţ 200 ñáɱéš. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Give at most 200 names.‬`;
+    }
+    return `Give at most 200 names.`;
+  }
+  function networkOfferBody(input2) {
+    const address = input2.address;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ستمرّ طلبات Infinitary ونائب القبطان والطاقم عبر الوكيل على ${address}. يبقى هذا الكمبيوتر والشبكات الخاصة متصلة مباشرة.`;
+      case "de":
+        return `Anfragen von Infinitary, deinem ersten Offizier und der Crew würden über den Proxy unter ${address} laufen. Dieser Computer und private Netzwerke verbinden sich weiterhin direkt.`;
+      case "es":
+        return `Las solicitudes de Infinitary, de tu primer oficial y de la tripulación pasarían por el proxy de ${address}. Este ordenador y las redes privadas siguen conectándose directamente.`;
+      case "fr":
+        return `Les requêtes d’Infinitary, de votre second et de l’équipage passeraient par le proxy à l’adresse ${address}. Cet ordinateur et les réseaux privés restent connectés directement.`;
+      case "ja":
+        return `Infinitary、一等航海士、乗組員のリクエストは ${address} のプロキシ経由になります。このコンピュータとプライベートネットワークは引き続き直接接続されます。`;
+      case "ko":
+        return `Infinitary와 일등항해사, 선원들의 요청이 ${address}의 프록시를 거치게 됩니다. 이 컴퓨터와 사설 네트워크는 계속 직접 연결됩니다.`;
+      case "pt-BR":
+        return `As solicitações do Infinitary, do seu imediato e da tripulação passariam pelo proxy em ${address}. Este computador e as redes privadas continuam se conectando diretamente.`;
+      case "zh-Hans":
+        return `Infinitary、大副和船员的请求将通过 ${address} 的代理发送。这台电脑和私有网络仍然直接连接。`;
+      case "zh-Hant":
+        return `Infinitary、大副和船員的請求將透過 ${address} 的代理伺服器傳送。這台電腦和私人網路仍然直接連線。`;
+      case "en-XA":
+        return `[Ŕéǫûéšţš ƒŕöɱ Îñƒîñîţáŕý, îţš ƒîŕšţ ɱáţé áñð îţš çŕéŵ ŵöûļð ĝö ţĥŕöûĝĥ ţĥé þŕöẋý áţ ${address}. Ţĥîš çöɱþûţéŕ áñð þŕîṽáţé ñéţŵöŕķš šţîļļ çöññéçţ ðîŕéçţļý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Requests from Infinitary, its first mate and its crew would go through the proxy at ‬${address}‮. This computer and private networks still connect directly.‬`;
+    }
+    return `Requests from Infinitary, its first mate and its crew would go through the proxy at ${address}. This computer and private networks still connect directly.`;
+  }
+  function networkOfferDecline() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليس الآن`;
+      case "de":
+        return `Nicht jetzt`;
+      case "es":
+        return `Ahora no`;
+      case "fr":
+        return `Pas maintenant`;
+      case "ja":
+        return `今はしない`;
+      case "ko":
+        return `나중에`;
+      case "pt-BR":
+        return `Agora não`;
+      case "zh-Hans":
+        return `暂不`;
+      case "zh-Hant":
+        return `暫時不要`;
+      case "en-XA":
+        return `[Ñöţ ñöŵ ~~~]`;
+      case "ar-XB":
+        return `‮Not now‬`;
+    }
+    return `Not now`;
+  }
+  function networkOfferNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يتغيّر شيء حتى تضغط حفظ في الإعدادات. تستخدمه الجولة التالية لنائب القبطان؛ ويحتفظ فرد الطاقم الذي يعمل بالفعل باتصاله السابق حتى يبدأ من جديد.`;
+      case "de":
+        return `Es ändert sich nichts, bis du in den Einstellungen auf Sichern klickst. Der nächste Zug des ersten Offiziers nutzt es; ein bereits laufendes Crewmitglied behält seine bisherige Verbindung, bis es neu startet.`;
+      case "es":
+        return `No cambia nada hasta que pulses Guardar en Configuración. El siguiente turno del primer oficial lo usa; un tripulante que ya esté en marcha conserva su conexión anterior hasta que vuelva a empezar.`;
+      case "fr":
+        return `Rien ne change tant que vous n’avez pas cliqué sur Enregistrer dans les Réglages. Le prochain tour du second l’utilise ; un équipier déjà en cours garde son ancienne connexion jusqu’à son prochain démarrage.`;
+      case "ja":
+        return `設定で「保存」を押すまで何も変わりません。一等航海士の次のターンから使われ、すでに動いている乗組員は再び起動するまで以前の接続のままです。`;
+      case "ko":
+        return `설정에서 저장을 누르기 전에는 아무것도 바뀌지 않습니다. 일등항해사의 다음 차례부터 적용되며, 이미 실행 중인 선원은 다시 시작할 때까지 이전 연결을 유지합니다.`;
+      case "pt-BR":
+        return `Nada muda até você clicar em Salvar nos Ajustes. O próximo turno do imediato usa o proxy; um tripulante que já esteja em execução mantém a conexão anterior até iniciar de novo.`;
+      case "zh-Hans":
+        return `在设置中点按“存储”之前不会有任何变化。大副的下一轮会使用它；已在运行的船员会保持原有连接，直到重新启动。`;
+      case "zh-Hant":
+        return `在設定中按下「儲存」之前不會有任何變化。大副的下一輪會使用它；已在執行的船員會保持原有連線，直到重新啟動。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ çĥáñĝéš ûñţîļ ýöû þŕéšš Šáṽé îñ Šéţţîñĝš. Ţĥé ƒîŕšţ ɱáţé'š ñéẋţ ţûŕñ ûšéš îţ; á çŕéŵɱáţé áļŕéáðý ŕûññîñĝ ķééþš îţš öļð çöññéçţîöñ ûñţîļ îţ šţáŕţš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing changes until you press Save in Settings. The first mate's next turn uses it; a crewmate already running keeps its old connection until it starts again.‬`;
+    }
+    return `Nothing changes until you press Save in Settings. The first mate's next turn uses it; a crewmate already running keeps its old connection until it starts again.`;
+  }
+  function networkOfferOffBody() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ستعود طلبات Infinitary ونائب القبطان والطاقم إلى الاتصال المباشر.`;
+      case "de":
+        return `Anfragen von Infinitary, deinem ersten Offizier und der Crew würden sich wieder direkt verbinden.`;
+      case "es":
+        return `Las solicitudes de Infinitary, de tu primer oficial y de la tripulación volverían a conectarse directamente.`;
+      case "fr":
+        return `Les requêtes d’Infinitary, de votre second et de l’équipage se connecteraient de nouveau directement.`;
+      case "ja":
+        return `Infinitary、一等航海士、乗組員のリクエストは再び直接接続されます。`;
+      case "ko":
+        return `Infinitary와 일등항해사, 선원들의 요청이 다시 직접 연결됩니다.`;
+      case "pt-BR":
+        return `As solicitações do Infinitary, do seu imediato e da tripulação voltariam a se conectar diretamente.`;
+      case "zh-Hans":
+        return `Infinitary、大副和船员的请求将重新直接连接。`;
+      case "zh-Hant":
+        return `Infinitary、大副和船員的請求將重新直接連線。`;
+      case "en-XA":
+        return `[Ŕéǫûéšţš ƒŕöɱ Îñƒîñîţáŕý, îţš ƒîŕšţ ɱáţé áñð îţš çŕéŵ ŵöûļð çöññéçţ ðîŕéçţļý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Requests from Infinitary, its first mate and its crew would connect directly again.‬`;
+    }
+    return `Requests from Infinitary, its first mate and its crew would connect directly again.`;
+  }
+  function networkOfferOffTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل تريد التوقف عن استخدام وكيل؟`;
+      case "de":
+        return `Proxy nicht mehr verwenden?`;
+      case "es":
+        return `¿Dejar de usar un proxy?`;
+      case "fr":
+        return `Arrêter d’utiliser un proxy ?`;
+      case "ja":
+        return `プロキシの使用をやめますか？`;
+      case "ko":
+        return `프록시 사용을 중단할까요?`;
+      case "pt-BR":
+        return `Parar de usar um proxy?`;
+      case "zh-Hans":
+        return `停止使用代理？`;
+      case "zh-Hant":
+        return `停止使用代理伺服器？`;
+      case "en-XA":
+        return `[Šţöþ ûšîñĝ á þŕöẋý? ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Stop using a proxy?‬`;
+    }
+    return `Stop using a proxy?`;
+  }
+  function networkOfferOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح إعدادات الشبكة`;
+      case "de":
+        return `Netzwerkeinstellungen öffnen`;
+      case "es":
+        return `Abrir la configuración de red`;
+      case "fr":
+        return `Ouvrir les réglages réseau`;
+      case "ja":
+        return `ネットワーク設定を開く`;
+      case "ko":
+        return `네트워크 설정 열기`;
+      case "pt-BR":
+        return `Abrir os ajustes de rede`;
+      case "zh-Hans":
+        return `打开网络设置`;
+      case "zh-Hant":
+        return `打開網路設定`;
+      case "en-XA":
+        return `[Öþéñ Ñéţŵöŕķ šéţţîñĝš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open Network settings‬`;
+    }
+    return `Open Network settings`;
+  }
+  function networkOfferTitle(input2) {
+    const address = input2.address;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إرسال الطلبات عبر الوكيل على ${address}؟`;
+      case "de":
+        return `Anfragen über den Proxy unter ${address} senden?`;
+      case "es":
+        return `¿Enviar las solicitudes a través del proxy de ${address}?`;
+      case "fr":
+        return `Envoyer les requêtes via le proxy à l’adresse ${address} ?`;
+      case "ja":
+        return `${address} のプロキシ経由でリクエストを送りますか？`;
+      case "ko":
+        return `${address}의 프록시를 통해 요청을 보낼까요?`;
+      case "pt-BR":
+        return `Enviar as solicitações pelo proxy em ${address}?`;
+      case "zh-Hans":
+        return `通过 ${address} 的代理发送请求？`;
+      case "zh-Hant":
+        return `透過 ${address} 的代理伺服器傳送請求？`;
+      case "en-XA":
+        return `[Šéñð ŕéǫûéšţš ţĥŕöûĝĥ ţĥé þŕöẋý áţ ${address}? ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Send requests through the proxy at ‬${address}‮?‬`;
+    }
+    return `Send requests through the proxy at ${address}?`;
+  }
+  function networkProxyAddressHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وكيل HTTP أو HTTPS على هذا الكمبيوتر أو على شبكتك، مثل http://127.0.0.1:7890. اتركه فارغًا للاتصال مباشرة.`;
+      case "de":
+        return `Ein HTTP- oder HTTPS-Proxy auf diesem Computer oder in deinem Netzwerk, etwa http://127.0.0.1:7890. Leer lassen, um direkt zu verbinden.`;
+      case "es":
+        return `Un proxy HTTP o HTTPS en este ordenador o en tu red, como http://127.0.0.1:7890. Déjalo vacío para conectarte directamente.`;
+      case "fr":
+        return `Un proxy HTTP ou HTTPS sur cet ordinateur ou sur votre réseau, comme http://127.0.0.1:7890. Laissez vide pour se connecter directement.`;
+      case "ja":
+        return `このコンピュータまたはネットワーク上の HTTP または HTTPS プロキシ（例: http://127.0.0.1:7890）。空のままにすると直接接続します。`;
+      case "ko":
+        return `이 컴퓨터나 네트워크의 HTTP 또는 HTTPS 프록시입니다(예: http://127.0.0.1:7890). 비워 두면 직접 연결합니다.`;
+      case "pt-BR":
+        return `Um proxy HTTP ou HTTPS neste computador ou na sua rede, como http://127.0.0.1:7890. Deixe vazio para se conectar diretamente.`;
+      case "zh-Hans":
+        return `这台电脑或你的网络上的 HTTP 或 HTTPS 代理，例如 http://127.0.0.1:7890。留空则直接连接。`;
+      case "zh-Hant":
+        return `這台電腦或你的網路上的 HTTP 或 HTTPS 代理伺服器，例如 http://127.0.0.1:7890。留空則直接連線。`;
+      case "en-XA":
+        return `[Åñ ĤŢŢÞ öŕ ĤŢŢÞŠ þŕöẋý öñ ţĥîš çöɱþûţéŕ öŕ ýöûŕ ñéţŵöŕķ, šûçĥ áš ĥţţþ://127.0.0.1:7890. Ļéáṽé îţ éɱþţý ţö çöññéçţ ðîŕéçţļý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮An HTTP or HTTPS proxy on this computer or your network, such as http://127.0.0.1:7890. Leave it empty to connect directly.‬`;
+    }
+    return `An HTTP or HTTPS proxy on this computer or your network, such as http://127.0.0.1:7890. Leave it empty to connect directly.`;
+  }
+  function networkProxyAddressLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عنوان الوكيل`;
+      case "de":
+        return `Proxy-Adresse`;
+      case "es":
+        return `Dirección del proxy`;
+      case "fr":
+        return `Adresse du proxy`;
+      case "ja":
+        return `プロキシのアドレス`;
+      case "ko":
+        return `프록시 주소`;
+      case "pt-BR":
+        return `Endereço do proxy`;
+      case "zh-Hans":
+        return `代理地址`;
+      case "zh-Hant":
+        return `代理伺服器位址`;
+      case "en-XA":
+        return `[Þŕöẋý áððŕéšš ~~~~~]`;
+      case "ar-XB":
+        return `‮Proxy address‬`;
+    }
+    return `Proxy address`;
+  }
+  function networkProxyCheck() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فحص`;
+      case "de":
+        return `Prüfen`;
+      case "es":
+        return `Comprobar`;
+      case "fr":
+        return `Vérifier`;
+      case "ja":
+        return `確認`;
+      case "ko":
+        return `확인`;
+      case "pt-BR":
+        return `Verificar`;
+      case "zh-Hans":
+        return `检查`;
+      case "zh-Hant":
+        return `檢查`;
+      case "en-XA":
+        return `[Çĥéçķ ~~]`;
+      case "ar-XB":
+        return `‮Check‬`;
+    }
+    return `Check`;
+  }
+  function networkProxyChecking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ الفحص…`;
+      case "de":
+        return `Wird geprüft …`;
+      case "es":
+        return `Comprobando…`;
+      case "fr":
+        return `Vérification…`;
+      case "ja":
+        return `確認中…`;
+      case "ko":
+        return `확인하는 중…`;
+      case "pt-BR":
+        return `Verificando…`;
+      case "zh-Hans":
+        return `正在检查…`;
+      case "zh-Hant":
+        return `正在檢查…`;
+      case "en-XA":
+        return `[Çĥéçķîñĝ… ~~~]`;
+      case "ar-XB":
+        return `‮Checking…‬`;
+    }
+    return `Checking…`;
+  }
+  function networkProxyCleared() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم الحفظ. تتصل الطلبات مباشرة.`;
+      case "de":
+        return `Gesichert. Anfragen verbinden sich direkt.`;
+      case "es":
+        return `Guardado. Las solicitudes se conectan directamente.`;
+      case "fr":
+        return `Enregistré. Les requêtes se connectent directement.`;
+      case "ja":
+        return `保存しました。リクエストは直接接続されます。`;
+      case "ko":
+        return `저장했습니다. 요청이 직접 연결됩니다.`;
+      case "pt-BR":
+        return `Salvo. As solicitações se conectam diretamente.`;
+      case "zh-Hans":
+        return `已存储。请求将直接连接。`;
+      case "zh-Hant":
+        return `已儲存。請求將直接連線。`;
+      case "en-XA":
+        return `[Šáṽéð. Ŕéǫûéšţš çöññéçţ ðîŕéçţļý. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved. Requests connect directly.‬`;
+    }
+    return `Saved. Requests connect directly.`;
+  }
+  function networkProxySave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حفظ`;
+      case "de":
+        return `Sichern`;
+      case "es":
+        return `Guardar`;
+      case "fr":
+        return `Enregistrer`;
+      case "ja":
+        return `保存`;
+      case "ko":
+        return `저장`;
+      case "pt-BR":
+        return `Salvar`;
+      case "zh-Hans":
+        return `存储`;
+      case "zh-Hant":
+        return `儲存`;
+      case "en-XA":
+        return `[Šáṽé ~~]`;
+      case "ar-XB":
+        return `‮Save‬`;
+    }
+    return `Save`;
+  }
+  function networkProxySaveFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر الوصول إلى إعدادات الوكيل. حاول مرة أخرى.`;
+      case "de":
+        return `Die Proxy-Einstellungen konnten nicht erreicht werden. Bitte versuche es erneut.`;
+      case "es":
+        return `No se pudo acceder a la configuración del proxy. Inténtalo de nuevo.`;
+      case "fr":
+        return `Impossible d’accéder aux réglages du proxy. Réessayez.`;
+      case "ja":
+        return `プロキシの設定を読み込めませんでした。もう一度お試しください。`;
+      case "ko":
+        return `프록시 설정을 불러오지 못했습니다. 다시 시도하세요.`;
+      case "pt-BR":
+        return `Não foi possível acessar os ajustes do proxy. Tente de novo.`;
+      case "zh-Hans":
+        return `无法读取代理设置。请重试。`;
+      case "zh-Hant":
+        return `無法讀取代理伺服器設定。請再試一次。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ŕéáçĥ ţĥé þŕöẋý šéţţîñĝš. Þļéášé ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not reach the proxy settings. Please try again.‬`;
+    }
+    return `Could not reach the proxy settings. Please try again.`;
+  }
+  function networkProxySaved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم الحفظ. تستخدمه الجولة التالية لنائب القبطان؛ ويستخدمه فرد الطاقم الذي يعمل بالفعل منذ بدايته التالية.`;
+      case "de":
+        return `Gesichert. Der nächste Zug des ersten Offiziers nutzt es; ein bereits laufendes Crewmitglied nutzt es ab seinem nächsten Start.`;
+      case "es":
+        return `Guardado. El siguiente turno del primer oficial lo usa; un tripulante que ya esté en marcha lo usa desde su próximo inicio.`;
+      case "fr":
+        return `Enregistré. Le prochain tour du second l’utilise ; un équipier déjà en cours l’utilise dès son prochain démarrage.`;
+      case "ja":
+        return `保存しました。一等航海士の次のターンから使われ、すでに動いている乗組員は次の起動から使います。`;
+      case "ko":
+        return `저장했습니다. 일등항해사의 다음 차례부터 적용되며, 이미 실행 중인 선원은 다음 시작부터 사용합니다.`;
+      case "pt-BR":
+        return `Salvo. O próximo turno do imediato usa o proxy; um tripulante que já esteja em execução o usa a partir da próxima vez que iniciar.`;
+      case "zh-Hans":
+        return `已存储。大副的下一轮会使用它；已在运行的船员从下次启动起使用。`;
+      case "zh-Hant":
+        return `已儲存。大副的下一輪會使用它；已在執行的船員從下次啟動起使用。`;
+      case "en-XA":
+        return `[Šáṽéð. Ţĥé ƒîŕšţ ɱáţé'š ñéẋţ ţûŕñ ûšéš îţ; á çŕéŵɱáţé áļŕéáðý ŕûññîñĝ ûšéš îţ ƒŕöɱ îţš ñéẋţ šţáŕţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved. The first mate's next turn uses it; a crewmate already running uses it from its next start.‬`;
+    }
+    return `Saved. The first mate's next turn uses it; a crewmate already running uses it from its next start.`;
+  }
+  function networkProxySaving() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ الحفظ…`;
+      case "de":
+        return `Wird gesichert …`;
+      case "es":
+        return `Guardando…`;
+      case "fr":
+        return `Enregistrement…`;
+      case "ja":
+        return `保存中…`;
+      case "ko":
+        return `저장하는 중…`;
+      case "pt-BR":
+        return `Salvando…`;
+      case "zh-Hans":
+        return `正在存储…`;
+      case "zh-Hant":
+        return `正在儲存…`;
+      case "en-XA":
+        return `[Šáṽîñĝ… ~~~]`;
+      case "ar-XB":
+        return `‮Saving…‬`;
+    }
+    return `Saving…`;
+  }
+  function networkProxySkipHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أسماء مفصولة بفواصل تتصل دائمًا مباشرة. هذا الكمبيوتر والشبكات الخاصة تتصل مباشرة دائمًا.`;
+      case "de":
+        return `Namen, durch Kommas getrennt, die sich immer direkt verbinden. Dieser Computer und private Netzwerke tun das immer.`;
+      case "es":
+        return `Nombres, separados por comas, que siempre se conectan directamente. Este ordenador y las redes privadas siempre lo hacen.`;
+      case "fr":
+        return `Noms, séparés par des virgules, qui se connectent toujours directement. Cet ordinateur et les réseaux privés le font toujours.`;
+      case "ja":
+        return `常に直接接続する名前をカンマで区切って入力します。このコンピュータとプライベートネットワークは常に直接接続されます。`;
+      case "ko":
+        return `항상 직접 연결할 이름을 쉼표로 구분해 입력하세요. 이 컴퓨터와 사설 네트워크는 항상 직접 연결됩니다.`;
+      case "pt-BR":
+        return `Nomes, separados por vírgulas, que sempre se conectam diretamente. Este computador e as redes privadas sempre fazem isso.`;
+      case "zh-Hans":
+        return `始终直接连接的名称，用逗号分隔。这台电脑和私有网络始终直接连接。`;
+      case "zh-Hant":
+        return `一律直接連線的名稱，以逗號分隔。這台電腦和私人網路一律直接連線。`;
+      case "en-XA":
+        return `[Ñáɱéš, šéþáŕáţéð ƀý çöɱɱáš, ţĥáţ áļŵáýš çöññéçţ ðîŕéçţļý. Ţĥîš çöɱþûţéŕ áñð þŕîṽáţé ñéţŵöŕķš áļŵáýš ðö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Names, separated by commas, that always connect directly. This computer and private networks always do.‬`;
+    }
+    return `Names, separated by commas, that always connect directly. This computer and private networks always do.`;
+  }
+  function networkProxySkipLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عدم استخدام الوكيل مع`;
+      case "de":
+        return `Proxy überspringen für`;
+      case "es":
+        return `No usar el proxy con`;
+      case "fr":
+        return `Ne pas utiliser le proxy pour`;
+      case "ja":
+        return `プロキシを使わない名前`;
+      case "ko":
+        return `프록시를 사용하지 않을 대상`;
+      case "pt-BR":
+        return `Não usar o proxy para`;
+      case "zh-Hans":
+        return `以下名称不使用代理`;
+      case "zh-Hant":
+        return `以下名稱不使用代理伺服器`;
+      case "en-XA":
+        return `[Šķîþ ţĥé þŕöẋý ƒöŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Skip the proxy for‬`;
+    }
+    return `Skip the proxy for`;
+  }
+  function networkSectionTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الشبكة`;
+      case "de":
+        return `Netzwerk`;
+      case "es":
+        return `Red`;
+      case "fr":
+        return `Réseau`;
+      case "ja":
+        return `ネットワーク`;
+      case "ko":
+        return `네트워크`;
+      case "pt-BR":
+        return `Rede`;
+      case "zh-Hans":
+        return `网络`;
+      case "zh-Hant":
+        return `網路`;
+      case "en-XA":
+        return `[Ñéţŵöŕķ ~~~]`;
+      case "ar-XB":
+        return `‮Network‬`;
+    }
+    return `Network`;
+  }
   function noticeAskInProject(input2) {
     const ask = input2.ask;
     const project = input2.project;
@@ -130245,6 +131148,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergedWithBatchWhereItLives,
     mergesNext,
     mergesOnItsOwn,
+    networkCheckDirect,
+    networkCheckNoAnswer,
+    networkCheckNoAnswerTarget,
+    networkCheckNotHttpPlain,
+    networkCheckNotHttpTls,
+    networkCheckReached,
+    networkCheckRefused,
+    networkErrAddress,
+    networkErrCredentials,
+    networkErrName,
+    networkErrPath,
+    networkErrScheme,
+    networkErrSocks,
+    networkErrTooMany,
+    networkOfferBody,
+    networkOfferDecline,
+    networkOfferNote,
+    networkOfferOffBody,
+    networkOfferOffTitle,
+    networkOfferOpen,
+    networkOfferTitle,
+    networkProxyAddressHint,
+    networkProxyAddressLabel,
+    networkProxyCheck,
+    networkProxyChecking,
+    networkProxyCleared,
+    networkProxySave,
+    networkProxySaveFailed,
+    networkProxySaved,
+    networkProxySaving,
+    networkProxySkipHint,
+    networkProxySkipLabel,
+    networkSectionTitle,
     noticeAskInProject,
     noticeReadyToMerge,
     noticeReply,
@@ -134398,6 +135334,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergedWithBatchWhereItLives": ["change"],
     "mergesNext": [],
     "mergesOnItsOwn": [],
+    "networkCheckDirect": [],
+    "networkCheckNoAnswer": ["host"],
+    "networkCheckNoAnswerTarget": ["target"],
+    "networkCheckNotHttpPlain": ["suggest"],
+    "networkCheckNotHttpTls": ["suggest"],
+    "networkCheckReached": ["target"],
+    "networkCheckRefused": ["status", "target"],
+    "networkErrAddress": ["text"],
+    "networkErrCredentials": [],
+    "networkErrName": ["name"],
+    "networkErrPath": [],
+    "networkErrScheme": ["scheme"],
+    "networkErrSocks": [],
+    "networkErrTooMany": [],
+    "networkOfferBody": ["address"],
+    "networkOfferDecline": [],
+    "networkOfferNote": [],
+    "networkOfferOffBody": [],
+    "networkOfferOffTitle": [],
+    "networkOfferOpen": [],
+    "networkOfferTitle": ["address"],
+    "networkProxyAddressHint": [],
+    "networkProxyAddressLabel": [],
+    "networkProxyCheck": [],
+    "networkProxyChecking": [],
+    "networkProxyCleared": [],
+    "networkProxySave": [],
+    "networkProxySaveFailed": [],
+    "networkProxySaved": [],
+    "networkProxySaving": [],
+    "networkProxySkipHint": [],
+    "networkProxySkipLabel": [],
+    "networkSectionTitle": [],
     "noticeAskInProject": ["ask", "project"],
     "noticeReadyToMerge": [],
     "noticeReply": [],
@@ -143786,6 +144755,10 @@ ${FRAME_KEYBOARD_SCRIPT}
     "panel-ask-again": ["consent", "A panel's integration ask is answered on its own card"],
     "decision-use-off": true,
     "private-site-remove": true,
+    "proxy-set": [
+      "consent",
+      "Sends every request through a proxy, which sees where the app connects"
+    ],
     "secret-end-read": ["credential", "A permission to read secrets"],
     "device-keep": true,
     "home-move-cancel": true,

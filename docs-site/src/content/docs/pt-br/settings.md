@@ -1,5 +1,5 @@
 ---
-source: f07505723c04a6f8
+source: 7e746025ce1e9317
 title: Ajustes
 description: O que cada seção dos Ajustes contém, com Geral e Aparência explicadas aqui e um link para as demais.
 ---
@@ -49,6 +49,12 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/).
   Ele apaga tudo o que o Infinitary guarda aqui, incluindo tarefas, logins, Segredos, ajustes e dispositivos pareados, enquanto os projetos nas suas próprias pastas mantêm todos os arquivos e commits.
   Pressione **Redefinir**, depois **Redefinir o Infinitary**, e confirme que é você do jeito que seu computador pedir.
   Veja [Redefinir o Infinitary](/pt-br/update-and-remove/#reset-infinitary).
+- **Rede** envia as solicitações do Infinitary por um proxy que você mesmo executa, como um app neste computador ou um servidor na sua rede.
+  Digite o **Endereço do proxy**, como `http://127.0.0.1:7890`, e clique em **Salvar**; **Verificar** se conecta uma vez por ele e diz o que aconteceu.
+  **Não usar o proxy para** lista nomes que sempre se conectam diretamente; este computador e as redes privadas sempre fazem isso.
+  Deixe o endereço vazio para se conectar diretamente.
+  O próximo turno do seu imediato usa o proxy salvo; um tripulante que já esteja em execução mantém a conexão até iniciar de novo.
+  Só funcionam proxies HTTP e HTTPS sem nome de usuário nem senha.
 - **Compartilhamento** contém o interruptor **Diagnóstico**, uma linha sobre o que a verificação de atualizações nos informa seja qual for a posição desse interruptor, e **O que sairia deste computador**.
   **Política de privacidade** abre nossa política de privacidade, que está em inglês, no seu navegador; os Ajustes do celular → **Geral** também a têm.
   Veja [O que sai do seu computador](/pt-br/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).

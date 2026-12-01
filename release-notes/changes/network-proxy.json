@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "id": "network-proxy",
+      "kind": "feature",
+      "title": "Send Infinitary's requests through a proxy",
+      "body": "Settings → General → Network takes the address of an HTTP or HTTPS proxy and a list of names that skip it. Your first mate, your crew's programs and the app's own requests then go through it, and Check tells you whether it works. This computer and private networks always connect directly, and an empty address keeps today's direct connection.",
+      "area": "settings",
+      "docsSite": [
+        "settings"
+      ],
+      "provenance": {
+        "origin": "change"
+      },
+      "picture": {
+        "dark": "network-proxy-dark.webp",
+        "light": "network-proxy-light.webp",
+        "alt": "Settings, General, Network: a proxy address and a skip list with Check and Save buttons, and the saved confirmation"
+      }
+    }
+  ]
+}

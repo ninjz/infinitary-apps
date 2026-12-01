@@ -568,6 +568,9 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:settings:dictation:set", () =>
           invoke("inf:settings:dictation:set", setting),
         ),
+      getProxy: () => invoke("inf:network:proxy:get"),
+      setProxy: (address, skip) => invoke("inf:network:proxy:set", address, skip),
+      checkProxy: (address) => invoke("inf:network:proxy:check", address),
       getRunbooks: () => invoke("inf:settings:runbooks:get"),
       openRunbooksFolder: () => invoke("inf:app:open-runbook-folder", { kind: "personal" }),
       viewRunbook: (id) => invoke("inf:app:open-runbook-folder", { kind: "builtin", id }),

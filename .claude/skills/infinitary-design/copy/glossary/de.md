@@ -136,6 +136,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | project | Projekt | |
 | prompt (an automation's words) | Nachricht | What the first mate gets; plain word over "Prompt". |
 | provider | Anbieter | |
+| proxy | Proxy | Masculine noun: "der Proxy". |
 | pull request | Pull Request | Masculine, as GitHub's German docs say it ("der Pull Request"). |
 | purge (task data) | endgültig löschen | Says the removal cannot be undone. |
 | push | pushen | "Den Branch gepusht", as GitHub's German docs say it. |

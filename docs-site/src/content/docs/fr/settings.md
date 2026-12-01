@@ -1,5 +1,5 @@
 ---
-source: f07505723c04a6f8
+source: 7e746025ce1e9317
 title: Réglages
 description: Ce que contient chaque section des Réglages, avec Général et Apparence expliqués ici et un lien pour le reste.
 ---
@@ -49,6 +49,12 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/).
   Il supprime tout ce qu’Infinitary garde ici, y compris les tâches, les connexions, les Secrets, les réglages et les appareils jumelés, tandis que les projets dans vos propres dossiers gardent tous leurs fichiers et commits.
   Appuyez sur **Réinitialiser**, puis sur **Réinitialiser Infinitary**, et confirmez que c’est bien vous, comme votre ordinateur le demande.
   Voir [Réinitialiser Infinitary](/fr/update-and-remove/#reset-infinitary).
+- **Réseau** envoie les requêtes d’Infinitary via un proxy que vous faites tourner, comme une app sur cet ordinateur ou un serveur de votre réseau.
+  Saisissez son **Adresse du proxy**, comme `http://127.0.0.1:7890`, puis cliquez sur **Enregistrer** ; **Vérifier** se connecte une fois par ce proxy et vous dit ce qui s’est passé.
+  **Ne pas utiliser le proxy pour** liste des noms qui se connectent toujours directement ; cet ordinateur et les réseaux privés le font toujours.
+  Laissez l’adresse vide pour vous connecter directement.
+  Le prochain tour de votre second utilise le proxy enregistré ; un équipier déjà en cours garde sa connexion jusqu’à son prochain démarrage.
+  Seuls les proxys HTTP et HTTPS sans nom d’utilisateur ni mot de passe fonctionnent.
 - **Partage** contient l’interrupteur **Diagnostics**, une ligne sur ce que nous apprend la recherche de mises à jour quel que soit cet interrupteur, et **Ce qui quitterait cet ordinateur**.
   **Politique de confidentialité** ouvre notre politique de confidentialité, rédigée en anglais, dans votre navigateur ; les Réglages du téléphone → **Général** l’ont aussi.
   Voir [Ce qui quitte votre ordinateur](/fr/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).

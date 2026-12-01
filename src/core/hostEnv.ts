@@ -1,5 +1,6 @@
 import { delimiter, win32 } from "node:path";
 import { SETTING_PREFIXES } from "../shared/envSettings";
+import { activeProxyEnv } from "./network/proxyState";
 import { hostPlatform } from "./platform";
 import { DEV_STARTER_SETTING } from "./update/devStarter";
 import { installerDirs, type LoginShellMiss, readLoginShellPath } from "./userBin";
@@ -385,6 +386,9 @@ export function hostEnv(extra: NodeJS.ProcessEnv = {}): NodeJS.ProcessEnv {
   for (const name of REPOSITORY_GIT_VARIABLES) delete inherited[name];
   return {
     ...inherited,
+    // The person's proxy, when one is set, wins over a variable the app
+    // inherited; with none set, inherited ones pass untouched (docs/proxy.md).
+    ...activeProxyEnv(),
     ...gitSignInEnv(),
     ...(bundled ? { INFINITARY_GIT_DIR: bundled.dir } : {}),
     ...extra,
