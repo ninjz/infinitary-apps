@@ -442,6 +442,34 @@ describe("FirstmateAgent flagship binding (broker phase 6)", () => {
     await tick();
   });
 
+  // Intent (issue #254): a proxy saved while the first mate is still attaching reaches its first turn.
+  it("reopens a client that was still attaching when the environment changed, before its first turn", async () => {
+    const entered = deferred<void>();
+    const attach = deferred<void>();
+    const t = setupWithFlagship({
+      accounts: [{ id: "acct_codex", providerId: "openai-codex", label: "Codex", enabled: true }],
+      availableModels: [{ provider: "openai-codex", id: "gpt-5.5" }],
+      attachReady: () => {
+        entered.resolve();
+        return attach.promise;
+      },
+    });
+    t.setHeadroom("acct_codex", 40);
+    const first = t.agent.converse("first");
+    await entered.promise;
+
+    await t.agent.refreshEnvironment();
+    attach.resolve();
+    await first;
+    await tick();
+
+    expect(t.specs).toHaveLength(2);
+    const session = t.sessions.at(-1) as FakeSession;
+    expect(session.prompts.join("\n")).toContain("first");
+    session.resolveNextPrompt();
+    await tick();
+  });
+
   it("applies a model picker change with its matching account before allowance checks", async () => {
     const t = setupWithFlagship({
       accounts: [

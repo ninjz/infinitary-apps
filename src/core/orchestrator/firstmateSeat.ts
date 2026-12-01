@@ -525,17 +525,16 @@ export class FirstmateSeat {
   }
 
   /**
-   * Reopen the session over the same binding so a child it starts reads the
-   * environment as it is now (a saved proxy). Idle: now. Mid-turn: at the
-   * next idle boundary (`admitTurn`). It never writes the account setting,
-   * so a pinned account still waiting for eligibility stays pinned.
+   * Reopen the session so a child it starts reads the environment as it is
+   * now (a saved proxy). Idle: now. Mid-turn, or while an attach is still in
+   * flight (its client read the environment before the save): at the next idle
+   * boundary (`admitTurn`). The account is resolved again exactly as at app
+   * start, and the account setting is not written here.
    */
   async refreshEnvironment(): Promise<void> {
-    if (!this.session) return;
-    if (this.host.running() || this.session.isStreaming()) {
-      this.environmentChanged = true;
-      return;
-    }
+    if (!this.session && !this.creating) return;
+    this.environmentChanged = true;
+    if (this.creating || this.host.running() || this.session?.isStreaming()) return;
     this.environmentChanged = false;
     this.detach();
     await this.ensureSession();

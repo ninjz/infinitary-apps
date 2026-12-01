@@ -19,8 +19,8 @@ Loopback, private, link-local and carrier-grade NAT addresses, `localhost` and `
   It is the same undici copy Pi uses, installed once with `undici.install()`; it switches on save.
 - Programs the app starts: `hostEnv()` adds `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` and the lowercase forms only while a proxy is set, and the person's proxy replaces an inherited one.
   `NO_PROXY` lists the private ranges as CIDR blocks; a program that ignores CIDR notation may still send a private address through the proxy.
-- The app's windows: `host.applyNetworkProxy` sets Chromium's fixed servers and bypass rules, or its system mode when empty.
-- The first mate: its next turn uses the proxy; an idle first-mate client is replaced on save, a running turn keeps its connection until the seat is idle.
+- The app's windows and the update download: `host.applyNetworkProxy` sets Chromium's fixed servers and bypass rules, or its system mode when empty, on the default session and on the updater's own download session.
+- The first mate: its next turn uses the proxy; an idle first-mate client is replaced on save; a running turn, or a client still opening, is replaced at the next idle boundary.
   A running crewmate switches at its next start.
 
 ## Check
