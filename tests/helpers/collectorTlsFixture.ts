@@ -19,9 +19,10 @@ export type CollectorTls = {
  * A company collector's certificates, made by OpenSSL under the caller's
  * scratch folder: an authority no computer trusts, a server certificate for
  * the loopback address the stand-in collectors listen on, and a client
- * certificate for a collector that asks for one.
+ * certificate for a collector that asks for one. A `serverName` makes the
+ * server certificate that DNS name instead of the loopback address.
  */
-export function collectorTlsFixture(dir: string): CollectorTls {
+export function collectorTlsFixture(dir: string, serverName?: string): CollectorTls {
   const run = (args: string[]) =>
     execFileSync("openssl", args, { cwd: dir, env: { ...hostEnv(), HOME: dir }, stdio: "pipe" });
   writeFileSync(
@@ -82,7 +83,7 @@ export function collectorTlsFixture(dir: string): CollectorTls {
   issue(
     "server",
     "/CN=collector.example.test",
-    "basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\nsubjectAltName=IP:127.0.0.1\nauthorityKeyIdentifier=keyid\n",
+    `basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\nsubjectAltName=${serverName ? `DNS:${serverName}` : "IP:127.0.0.1"}\nauthorityKeyIdentifier=keyid\n`,
   );
   issue(
     "client",
