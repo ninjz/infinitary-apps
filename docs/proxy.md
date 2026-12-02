@@ -1,6 +1,6 @@
 # The proxy setting
 
-Settings → General → Network holds one HTTP or HTTPS proxy address and a list of names that skip it, kept for this computer in the settings store (`src/shared/proxy.ts`).
+Settings → General → Network holds one HTTP or HTTPS proxy address and a list of names that skip it, kept with the first mate's settings (`src/shared/proxy.ts`), so a home move carries it to the new computer along with the rest.
 Empty means every request connects directly, as it always has; with no address the app's windows keep the system's own proxy mode and programs it starts keep the variables they inherit.
 
 ## What the setting takes
