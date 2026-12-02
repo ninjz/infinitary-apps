@@ -1,12 +1,10 @@
-import { mkdtempSync, rmSync } from "node:fs";
 import { createServer } from "node:http";
 import { type AddressInfo, connect } from "node:net";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import { createServer as createTlsServer } from "node:tls";
 import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { collectorTlsFixture } from "../helpers/collectorTlsFixture";
+import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { heroShot } from "./pictures";
 import { settingsSection } from "./settings";
@@ -25,7 +23,7 @@ test("the Network row checks and saves a proxy from the keyboard", async () => {
   // Check's TLS handshake needs a certificate for the provider's name that the app trusts: a test
   // authority the app is started with, behind a proxy that tunnels to a local server.
   const target = "api.anthropic.com";
-  const certDir = mkdtempSync(join(tmpdir(), "proxy-check-"));
+  const certDir = scratchDir("infinitary-proxy-check-");
   const tls = collectorTlsFixture(certDir, target);
   const provider = createTlsServer({ cert: tls.serverCert, key: tls.serverKey }, (socket) =>
     socket.end(),
@@ -111,6 +109,5 @@ test("the Network row checks and saves a proxy from the keyboard", async () => {
     await launched.close();
     await new Promise((resolve) => proxy.close(resolve));
     await new Promise((resolve) => provider.close(resolve));
-    rmSync(certDir, { recursive: true, force: true });
   }
 });
